@@ -22,13 +22,13 @@
       <svg
         class="pointer-events-none absolute inset-0 z-0 h-full w-full text-gold"
         style="
-          opacity: 0.12;
+          opacity: 0.15;
           -webkit-mask-image: linear-gradient(
             225deg,
             black 0%,
             transparent 70%
           );
-          mask-image: linear-gradient(225deg, black 0%, transparent 70%);
+          mask-image: linear-gradient(225deg, black 0%, transparent 90%);
         "
         aria-hidden="true"
       >
@@ -93,6 +93,7 @@
           </div>
         </div>
       </nav>
+
       <div class="relative z-10 mx-auto px-16 pt-28 pb-16">
         <div class="flex items-end justify-between">
           <div>
@@ -163,7 +164,7 @@
             <!-- Dropdown hasil pencarian -->
             <div
               id="surah-search-dropdown"
-              class="absolute left-0 right-0 top-full z-[999] mt-4 hidden max-h-80 overflow-y-auto rounded-2xl border border-white/20 bg-white/30 backdrop-blur-md p-2 shadow-xl scrollbar-hide"
+              class="absolute left-0 right-0 top-full z-[999] mt-2 hidden max-h-80 overflow-y-auto rounded-2xl border border-black/10 bg-krem p-2 shadow-lg scrollbar-hide"
             ></div>
 
             <!-- Template satu item surah -->
@@ -171,19 +172,22 @@
               <a
                 href="#"
                 data-href
-                class="flex items-center gap-3 border border-transparent rounded-xl px-4 py-3 text-biru-tua transition hover:bg-biru-tua/5 hover:border-biru-tua/40"
+                class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-biru-tua transition hover:bg-black/5 focus-visible:bg-black/5 focus-visible:outline-none"
               >
                 <span
                   data-f="nomor"
-                  class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-biru-tua/10 text-xs font-medium"
+                  class="w-7 shrink-0 text-xs text-biru-tua/60"
                 ></span>
 
                 <span class="flex min-w-0 flex-1 flex-col">
-                  <span data-f="latin" class="text-sm font-medium"></span>
-                  <span data-f="meta" class="text-xs text-biru-tua/60"></span>
+                  <span data-f="latin" class="truncate text-sm"></span>
+                  <span
+                    data-f="meta"
+                    class="truncate text-xs text-biru-tua/60"
+                  ></span>
                 </span>
 
-                <span data-f="arab" class="text-2xl font-arab" dir="rtl"></span>
+                <span data-f="arab" class="font-arab text-xl" dir="rtl"></span>
               </a>
             </template>
 
@@ -221,8 +225,7 @@
         </div>
       </div>
     </header>
-
-    <section id="view-list" class="relative bg-krem/70 min-h-screen">
+    <main class="relative bg-krem/70 min-h-screen py-12">
       <!-- PATTERN -->
       <svg
         class="pointer-events-none absolute left-0 top-0 z-0 h-[480px] w-[900px] max-w-full text-biru-tua"
@@ -267,286 +270,349 @@
         <rect width="100%" height="100%" fill="url(#islamicPatternNews)" />
       </svg>
 
-      <!-- KONTEN SECTION -->
-      <div
-        class="relative z-10 flex flex-col mx-auto justify-start items-start px-16 py-24"
+      <section
+        id="view-list"
+        class="mx-auto max-w-5xl justify-start items-start px-16 py-12"
       >
-        <div class="flex flex-col items-start">
-          <h2
-            class="text-biru-tua mb-1 text-2xl font-semibold [text-shadow:0_2px_6px_rgba(0,0,0,0.15)]"
-          >
-            Lorem ipsum dolor sit.
-          </h2>
-          <span class="text-sm max-w-md text-biru-tua">
-            Ruang untuk berhenti sejenak, merenung, dan memahami diri lebih
-            dalam.
-          </span>
+        <!-- KONTEN SECTION -->
+        <div class="relative z-10 flex flex-col">
+          <div class="flex flex-col items-start">
+            <h2
+              class="text-biru-tua mb-1 text-2xl font-semibold [text-shadow:0_2px_6px_rgba(0,0,0,0.15)]"
+            >
+              Lorem ipsum dolor sit.
+            </h2>
+            <span class="text-sm max-w-md text-biru-tua">
+              Ruang untuk berhenti sejenak, merenung, dan memahami diri lebih
+              dalam.
+            </span>
+          </div>
+
+          <div class="mt-6">
+            <div id="surah-list" class="grid gap-4 sm:grid-cols-4"></div>
+            <p id="surah-status" class="text-sm text-biru-tua/60 mt-3"></p>
+
+            <template id="surah-item">
+              <a
+                class="relative overflow-hidden border flex justify-center rounded-xl shadow-xs backdrop-blur-2xl items-stretch gap-4 border-black/10 px-3 p-2 text-biru-tua duration-200 hover:bg-biru-tua group hover:text-krem transition"
+              >
+                <div
+                  class="surah-pattern pointer-events-none absolute inset-0 z-0"
+                  aria-hidden="true"
+                ></div>
+
+                <div class="relative z-10">
+                  <span class="text-sm" data-f="nomor"></span>
+                </div>
+
+                <div class="relative z-10 flex flex-col flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-4">
+                    <span data-f="latin" class="truncate min-w-0 text-sm"
+                      >Al-Fatihah</span
+                    >
+                    <span
+                      data-f="arab"
+                      dir="rtl"
+                      class="font-arab text-xl shrink-0"
+                      >arab</span
+                    >
+                  </div>
+                  <div
+                    class="flex items-center justify-between gap-4 text-xs text-biru-tua/70 duration-200 group-hover:text-krem/70"
+                  >
+                    <span data-f="arti" class="truncate min-w-0"
+                      >Pembukaan</span
+                    >
+                    <span data-f="ayat" class="shrink-0 whitespace-nowrap"
+                      >7 ayat</span
+                    >
+                  </div>
+                </div>
+              </a>
+            </template>
+          </div>
         </div>
+      </section>
 
-        <div class="mt-6">
-          <div id="surah-list" class="grid gap-4 sm:grid-cols-4"></div>
-          <p id="surah-status" class="text-sm text-biru-tua/60 mt-3"></p>
-
-          <template id="surah-item">
+      <section
+        id="view-detail"
+        class="hidden relative text-biru-tua mx-auto max-w-5xl justify-start items-start px-16 py-12"
+      >
+        <!-- KONTEN SECTION -->
+        <div class="relative z-10 max-w-5xl flex flex-col">
+          <div class="flex items-center w-full mx-auto justify-between mb-4">
             <a
-              class="relative overflow-hidden border flex justify-center rounded-xl shadow-xs backdrop-blur-2xl items-stretch gap-4 border-black/10 px-3 p-2 text-biru-tua duration-200 hover:bg-biru-tua group hover:text-krem transition"
+              href="#"
+              class="w-[200px] text-sm underline hover:text-gold duration-200"
+              >← Daftar surat</a
+            >
+
+            <div class="flex items-center justify-center gap-2">
+              <!-- pilih surat -->
+              <div class="relative" data-dd>
+                <button
+                  id="pick-surat-btn"
+                  type="button"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  class="flex cursor-pointer items-center gap-1 rounded-full border bg-biru-tua px-4 py-2 text-sm text-krem hover:bg-biru-hover duration-200 cursor-pointer"
+                >
+                  <span id="pick-surat-label">Al-Fatihah</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+
+                <div
+                  id="pick-surat-panel"
+                  class="absolute left-0 top-full z-30 mt-2 hidden w-72 rounded-2xl border border-black/10 bg-krem p-2 shadow-lg"
+                >
+                  <input
+                    id="pick-surat-search"
+                    type="search"
+                    placeholder="Cari surat atau nomor"
+                    autocomplete="off"
+                    class="w-full rounded-full border border-biru-tua/20 bg-white/60 px-4 py-2 text-sm text-biru-tua outline-none placeholder:text-biru-tua/50 focus:border-gold"
+                  />
+
+                  <ul
+                    id="pick-surat-list"
+                    class="relative mt-2 space-y-1 max-h-64 overflow-y-auto scrollbar-hide"
+                  ></ul>
+                </div>
+              </div>
+
+              <!-- pilih rentang ayat -->
+              <div class="relative" data-dd>
+                <button
+                  id="pick-ayat-btn"
+                  type="button"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  class="flex cursor-pointer items-center gap-1 rounded-full border border-biru-tua px-4 py-2 text-sm text-biru-tua disabled:cursor-default hover:border-gold hover:text-gold duration-200"
+                >
+                  <span id="pick-ayat-label">Ayat 1-7</span>
+                  <svg
+                    id="pick-ayat-chevron"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+
+                <div
+                  id="pick-ayat-panel"
+                  class="absolute right-0 top-full z-30 mt-2 hidden w-56 rounded-2xl border border-black/10 bg-krem p-2 shadow-lg"
+                >
+                  <ul
+                    id="pick-ayat-list"
+                    class="relative max-h-64 space-y-1 overflow-y-auto scrollbar-hide"
+                  ></ul>
+                </div>
+              </div>
+            </div>
+
+            <nav class="flex w-[200px] justify-end gap-3 text-sm">
+              <a
+                id="nav-prev"
+                class="underline hover:text-gold duration-200"
+              ></a>
+              <a
+                id="nav-next"
+                class="underline hover:text-gold duration-200"
+              ></a>
+            </nav>
+          </div>
+
+          <template id="pick-surat-item">
+            <a
+              class="group relative flex items-center gap-3 overflow-hidden rounded-xl px-3 py-2 text-sm text-biru-tua transition not-aria-[current=true]:hover:bg-black/5 aria-[current=true]:bg-biru-tua aria-[current=true]:font-medium aria-[current=true]:text-krem"
             >
               <div
                 class="surah-pattern pointer-events-none absolute inset-0 z-0"
                 aria-hidden="true"
               ></div>
-
-              <div class="relative z-10">
-                <span class="text-sm" data-f="nomor"></span>
-              </div>
-
-              <div class="relative z-10 flex flex-col flex-1 min-w-0">
-                <div class="flex items-center justify-between gap-4">
-                  <span data-f="latin" class="truncate min-w-0 text-sm"
-                    >Al-Fatihah</span
-                  >
-                  <span
-                    data-f="arab"
-                    dir="rtl"
-                    class="font-arab text-xl shrink-0"
-                    >arab</span
-                  >
-                </div>
-                <div
-                  class="flex items-center justify-between gap-4 text-xs text-biru-tua/70 duration-200 group-hover:text-krem/70"
-                >
-                  <span data-f="arti" class="truncate min-w-0">Pembukaan</span>
-                  <span data-f="ayat" class="shrink-0 whitespace-nowrap"
-                    >7 ayat</span
-                  >
-                </div>
-              </div>
+              <span
+                data-f="nomor"
+                class="relative z-10 w-7 shrink-0 text-xs text-biru-tua/60 group-aria-[current=true]:text-krem/80 group-aria-[current=true]:font-normal"
+              ></span>
+              <span class="relative z-10 min-w-0 flex-1">
+                <span
+                  data-f="latin"
+                  class="block truncate group-aria-[current=true]:font-normal"
+                ></span>
+                <span
+                  data-f="meta"
+                  class="block truncate text-xs text-biru-tua/60 group-aria-[current=true]:text-krem/80 group-aria-[current=true]:font-normal"
+                ></span>
+              </span>
+              <span
+                data-f="arab"
+                class="relative z-10 font-arab text-lg"
+              ></span>
             </a>
           </template>
-        </div>
-      </div>
-    </section>
 
-    <section id="view-detail" class="hidden relative bg-krem/70 text-biru-tua">
-      <!-- PATTERN -->
-      <svg
-        class="pointer-events-none absolute left-0 top-0 z-0 h-[480px] w-[900px] max-w-full text-biru-tua"
-        style="
-          opacity: 0.07;
-          -webkit-mask-image: radial-gradient(
-            ellipse 80% 100% at 0% 0%,
-            black 0%,
-            transparent 100%
-          );
-          mask-image: radial-gradient(
-            ellipse 80% 100% at 0% 0%,
-            black 0%,
-            transparent 100%
-          );
-        "
-        aria-hidden="true"
-      >
-        <defs>
-          <pattern
-            id="islamicPatternNewsDetail"
-            width="60"
-            height="60"
-            patternUnits="userSpaceOnUse"
+          <template id="pick-ayat-item">
+            <a
+              class="group flex items-center justify-between rounded-xl px-3 py-2 text-sm text-biru-tua transition not-aria-[current=true]:hover:bg-black/5 aria-[current=true]:bg-biru-tua aria-[current=true]:font-medium aria-[current=true]:text-krem"
+            >
+              <span
+                data-f="label"
+                class="group-aria-[current=true]:font-normal"
+              ></span>
+              <span
+                data-f="sub"
+                class="text-xs text-biru-tua/60 group-aria-[current=true]:text-krem/80 group-aria-[current=true]:font-normal"
+              ></span>
+            </a>
+          </template>
+
+          <header class="my-4 text-center flex justify-center flex-col mx-auto">
+            <div id="sh-arab" dir="rtl" class="font-arab text-4xl mb-1"></div>
+            <h1 id="sh-latin" class="text-xl font-semibold"></h1>
+            <p id="sh-meta" class="text-sm text-biru-tua/70"></p>
+          </header>
+
+          <ol id="ayat-list" class="flex w-full mx-auto flex-col"></ol>
+          <p id="ayat-status" class="text-sm text-gold mt-3"></p>
+          <nav
+            class="mt-8 flex w-full items-center justify-between gap-3 text-sm"
           >
-            <g fill="none" stroke="currentColor" stroke-width="1">
-              <rect x="14" y="14" width="32" height="32" />
-              <rect
-                x="14"
-                y="14"
-                width="32"
-                height="32"
-                transform="rotate(45 30 30)"
-              />
-              <circle cx="0" cy="0" r="8" />
-              <circle cx="60" cy="0" r="8" />
-              <circle cx="0" cy="60" r="8" />
-              <circle cx="60" cy="60" r="8" />
-            </g>
-          </pattern>
-        </defs>
-        <rect
-          width="100%"
-          height="100%"
-          fill="url(#islamicPatternNewsDetail)"
-        />
-      </svg>
-
-      <!-- KONTEN SECTION -->
-      <div
-        class="relative z-10 max-w-5xl flex flex-col mx-auto justify-start items-start px-16 py-24"
-      >
-        <div class="flex items-center w-full mx-auto justify-between mb-4">
-          <a href="#" class="w-[200px] text-sm underline">← Daftar surat</a>
-
-          <div class="flex items-center justify-center gap-2">
-            <button
-              class="flex items-center gap-1 text-sm px-4 py-2 border rounded-full bg-biru-tua text-krem"
-            >
-              Al-Fatihah
-
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-chevron-down preview-icon"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-
-            <button
-              class="flex items-center gap-1 text-sm px-4 py-2 border rounded-full border-biru-tua text-biru-tua"
-            >
-              Ayat 1-7
-
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-chevron-down preview-icon"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-          </div>
-
-          <nav class="flex w-[200px] justify-end gap-3 text-sm">
-            <a id="nav-prev" class="underline"></a>
-            <a id="nav-next" class="underline"></a>
+            <a
+              id="range-prev"
+              class="hidden rounded-full border border-biru-tua/30 px-5 py-2 text-biru-tua transition hover:bg-biru-tua hover:text-krem"
+            ></a>
+            <a
+              id="range-next"
+              class="ml-auto hidden rounded-full border border-biru-tua/30 px-5 py-2 text-biru-tua transition hover:bg-biru-tua hover:text-krem"
+            ></a>
           </nav>
-        </div>
 
-        <header class="my-4 text-center flex justify-center flex-col mx-auto">
-          <div id="sh-arab" dir="rtl" class="font-arab text-4xl mb-1"></div>
-          <h1 id="sh-latin" class="text-xl font-semibold"></h1>
-          <p id="sh-meta" class="text-sm text-biru-tua/70"></p>
-        </header>
+          <template id="ayat-item">
+            <li
+              data-active="false"
+              data-playing="false"
+              class="group/ayat -mx-3 border-b border-black/10 px-3 py-4 transition-colors data-[active=true]:bg-gold/5"
+            >
+              <div class="flex flex-col items-start gap-3">
+                <div class="flex shrink-0 items-center gap-2">
+                  <span
+                    data-f="nomor"
+                    class="flex size-7 shrink-0 items-center justify-center rounded-full border border-black/10 text-xs"
+                  ></span>
 
-        <ol id="ayat-list" class="flex w-full mx-auto flex-col"></ol>
-        <p id="ayat-status" class="text-sm text-gold mt-3"></p>
-
-        <template id="ayat-item">
-          <li
-            data-active="false"
-            data-playing="false"
-            class="group/ayat -mx-3 border-b border-black/10 px-3 py-4 transition-colors data-[active=true]:bg-gold/5"
-          >
-            <div class="flex flex-col items-start gap-3">
-              <div class="flex shrink-0 items-center gap-2">
-                <span
-                  data-f="nomor"
-                  class="flex size-7 shrink-0 items-center justify-center rounded-full border border-black/10 text-xs"
-                ></span>
-
-                <!-- Tombol play yang melebar menjadi audio player -->
-                <div
-                  class="flex h-7 w-7 shrink-0 items-center overflow-hidden rounded-full bg-biru-tua text-krem transition-all duration-300 group-data-[active=true]/ayat:w-56 group-data-[active=true]/ayat:px-2"
-                >
-                  <button
-                    type="button"
-                    data-play
-                    aria-label="Putar ayat"
-                    aria-pressed="false"
-                    class="grid size-7 shrink-0 cursor-pointer place-items-center transition hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    <!-- Ikon play -->
-                    <svg
-                      class="group-data-[playing=true]/ayat:hidden"
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"
-                      />
-                    </svg>
-
-                    <!-- Ikon pause -->
-                    <svg
-                      class="hidden group-data-[playing=true]/ayat:block"
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <rect x="6" y="4" width="4" height="16" rx="1" />
-                      <rect x="14" y="4" width="4" height="16" rx="1" />
-                    </svg>
-                  </button>
-
-                  <!-- Kontrol audio muncul saat aktif -->
+                  <!-- Tombol play yang melebar menjadi audio player -->
                   <div
-                    class="hidden min-w-0 flex-1 items-center gap-2 group-data-[active=true]/ayat:flex"
+                    class="flex h-7 w-7 shrink-0 items-center overflow-hidden rounded-full bg-biru-tua text-krem transition-all duration-300 group-data-[active=true]/ayat:w-56 group-data-[active=true]/ayat:px-2"
                   >
-                    <span
-                      data-cur
-                      class="w-8 shrink-0 text-[10px] tabular-nums"
+                    <button
+                      type="button"
+                      data-play
+                      aria-label="Putar ayat"
+                      aria-pressed="false"
+                      class="grid size-7 shrink-0 cursor-pointer place-items-center transition hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-40"
                     >
-                      0:00
-                    </span>
+                      <!-- Ikon play -->
+                      <svg
+                        class="group-data-[playing=true]/ayat:hidden"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"
+                        />
+                      </svg>
 
-                    <input
-                      data-seek
-                      type="range"
-                      min="0"
-                      max="100"
-                      step="0.1"
-                      value="0"
-                      aria-label="Posisi audio"
-                      class="h-1 min-w-0 flex-1 cursor-pointer accent-gold"
-                    />
+                      <!-- Ikon pause -->
+                      <svg
+                        class="hidden group-data-[playing=true]/ayat:block"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <rect x="6" y="4" width="4" height="16" rx="1" />
+                        <rect x="14" y="4" width="4" height="16" rx="1" />
+                      </svg>
+                    </button>
 
-                    <span
-                      data-dur
-                      class="w-8 shrink-0 mr-2 text-right text-[10px] tabular-nums"
+                    <!-- Kontrol audio muncul saat aktif -->
+                    <div
+                      class="hidden min-w-0 flex-1 items-center gap-2 group-data-[active=true]/ayat:flex"
                     >
-                      0:00
-                    </span>
+                      <span
+                        data-cur
+                        class="w-8 shrink-0 text-[10px] tabular-nums"
+                      >
+                        0:00
+                      </span>
+
+                      <input
+                        data-seek
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="0.1"
+                        value="0"
+                        aria-label="Posisi audio"
+                        class="h-1 min-w-0 flex-1 cursor-pointer accent-gold"
+                      />
+
+                      <span
+                        data-dur
+                        class="w-8 shrink-0 mr-2 text-right text-[10px] tabular-nums"
+                      >
+                        0:00
+                      </span>
+                    </div>
                   </div>
                 </div>
+
+                <div class="min-w-0 w-full flex-1">
+                  <p
+                    data-f="arab"
+                    dir="rtl"
+                    class="text-4xl max-w-[90%] ml-auto text-right font-arab leading-loose"
+                  ></p>
+
+                  <p data-f="latin" class="mt-2 text-sm text-biru-tua"></p>
+
+                  <p
+                    data-f="arti"
+                    class="mt-2 text-sm italic text-biru-tua/60"
+                  ></p>
+                </div>
               </div>
-
-              <div class="min-w-0 w-full flex-1">
-                <p
-                  data-f="arab"
-                  dir="rtl"
-                  class="text-4xl max-w-[90%] ml-auto text-right font-arab leading-loose"
-                ></p>
-
-                <p data-f="latin" class="mt-2 text-sm text-biru-tua"></p>
-
-                <p
-                  data-f="arti"
-                  class="mt-2 text-sm italic text-biru-tua/60"
-                ></p>
-              </div>
-            </div>
-          </li>
-        </template>
-      </div>
-    </section>
+            </li>
+          </template>
+        </div>
+      </section>
+    </main>
     <script src="/js/nav.js" defer></script>
     <script type="module" src="/js/quran-list.js"></script>
     <script type="module" src="/js/quran.js"></script>

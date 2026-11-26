@@ -123,23 +123,30 @@ async function fetchRange(n, from, to) {
 const QURAN_V3 = "https://api.myquran.com/v3/quran";
 
 async function getAyatAudioV3(nomor, from, to) {
-  const page = Math.floor((from - 1) / AYAT_PER_HALAMAN) + 1;
+  const firstPage = Math.floor((from - 1) / AYAT_PER_HALAMAN) + 1;
+  const lastPage = Math.floor((to - 1) / AYAT_PER_HALAMAN) + 1;
 
-  const res = await fetch(
-    `${QURAN_V3}/${nomor}?page=${page}&limit=${AYAT_PER_HALAMAN}`,
+  const pages = [];
+  for (let p = firstPage; p <= lastPage; p++) pages.push(p);
+
+  const results = await Promise.all(
+    pages.map(async (page) => {
+      const res = await fetch(
+        `${QURAN_V3}/${nomor}?page=${page}&limit=${AYAT_PER_HALAMAN}`,
+      );
+      if (!res.ok) {
+        throw new Error(`Gagal mengambil audio v3: HTTP ${res.status}`);
+      }
+      const json = await res.json();
+      if (!json.status || !json.data?.ayahs) {
+        throw new Error("Data audio MyQuran v3 tidak ditemukan");
+      }
+      return json.data.ayahs;
+    }),
   );
 
-  if (!res.ok) {
-    throw new Error(`Gagal mengambil audio v3: HTTP ${res.status}`);
-  }
-
-  const json = await res.json();
-
-  if (!json.status || !json.data?.ayahs) {
-    throw new Error("Data audio MyQuran v3 tidak ditemukan");
-  }
-
-  return json.data.ayahs
+  return results
+    .flat()
     .filter((ayah) => {
       const nomorAyat = Number(ayah.ayah_number);
       return nomorAyat >= from && nomorAyat <= to;
@@ -153,37 +160,36 @@ async function getAyatAudioV3(nomor, from, to) {
 export async function getAyatChunk(nomor, from, to) {
   const CK = `quran:ayat:v3-audio:${nomor}:${from}-${to}`;
 
-  // Ambil cache terbaru jika tersedia
   try {
     const cached = JSON.parse(localStorage.getItem(CK));
     if (cached?.length) return cached;
   } catch {}
 
-  // 1. Ambil teks Arab, latin, dan terjemahan dari v2
   const rowsV2 = (await fetchRange(nomor, from, to)).filter(Boolean);
-
   if (!rowsV2.length || !ADA_ARAB.test(rowsV2[0].arab ?? "")) {
     throw new Error("Ayat tidak ditemukan atau struktur berubah");
   }
-
   const rows = rowsV2.map(normalizeAyat);
 
-  // 2. Ambil audio dari v3
-  const audioRows = await getAyatAudioV3(nomor, from, to);
-
+  // Kalau audio v3 gagal, teks tetap tampil (tombol putar nonaktif) dan tidak di-cache.
+  let audioRows = [];
+  try {
+    audioRows = await getAyatAudioV3(nomor, from, to);
+  } catch (err) {
+    console.warn("Audio v3 gagal dimuat:", err);
+  }
   const audioMap = new Map(audioRows.map((item) => [item.nomor, item.audio]));
 
-  // 3. Gabungkan data v2 dan v3
   const result = rows.map((ayat) => ({
     ...ayat,
     audio: audioMap.get(ayat.nomor) || null,
   }));
 
-  // 4. Simpan hasil gabungan
-  try {
-    localStorage.setItem(CK, JSON.stringify(result));
-  } catch {}
-
+  if (audioRows.length) {
+    try {
+      localStorage.setItem(CK, JSON.stringify(result));
+    } catch {}
+  }
   return result;
 }
 

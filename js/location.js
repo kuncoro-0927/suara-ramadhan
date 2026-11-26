@@ -159,7 +159,7 @@ async function searchCity() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className =
-        "w-full text-left rounded-xl px-3 py-2 text-sm hover:bg-white/15 transition cursor-pointer";
+        "w-full text-left rounded-full px-4 py-2 text-sm hover:bg-biru-tua/10  duration-200 transition cursor-pointer";
       btn.textContent = title(item.lokasi);
 
       btn.addEventListener("click", async () => {

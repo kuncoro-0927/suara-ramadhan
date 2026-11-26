@@ -9,8 +9,9 @@ let listScroll = 0;
 let inDetail = false;
 
 function route() {
-  const m = location.hash.match(/^#surat-(\d{1,3})$/);
+  const m = location.hash.match(/^#surat-(\d{1,3})(?:\/(\d{1,3})-(\d{1,3}))?$/);
   const nomor = m ? Number(m[1]) : 0;
+  const range = m?.[2] ? { from: Number(m[2]), to: Number(m[3]) } : null;
 
   if (nomor >= 1 && nomor <= 114) {
     if (!inDetail) listScroll = window.scrollY; // ingat posisi daftar
@@ -18,7 +19,7 @@ function route() {
     viewList.classList.add("hidden");
     viewDetail.classList.remove("hidden");
     window.scrollTo(0, 0);
-    showSurah(nomor);
+    showSurah(nomor, range);
   } else {
     stopAudio();
     inDetail = false;

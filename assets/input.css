@@ -2,6 +2,7 @@
 @import "tailwind-scrollbar-hide/v4";
 @theme {
   --color-biru-tua: #143356;
+  --color-biru-hover: #0c3f79;
   --color-gold: #ddaa54;
   --color-krem: #fff9e5;
 
@@ -10,6 +11,10 @@
   --font-heading: "Fraunces", serif;
   --font-swash: "Berkshire Swash", serif;
   --font-arab: "Aref Ruqaa", serif;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .surah-pattern {
@@ -34,7 +39,7 @@
   transition: opacity 0.2s;
 }
 .group:hover .surah-pattern {
-  opacity: 0.12;
+  opacity: 0.15;
 }
 
 /* Hilangkan tombol clear bawaan Chrome, Edge, Safari */

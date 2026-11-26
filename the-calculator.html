@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Calculator</title>
+    <link rel="stylesheet" href="/assets/output.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="relative bg-biru-tua h-[380px]">
+      <!-- PATTERN -->
+      <svg
+        class="pointer-events-none absolute inset-0 z-0 h-full w-full text-gold"
+        style="
+          opacity: 0.15;
+          -webkit-mask-image: linear-gradient(
+            225deg,
+            black 0%,
+            transparent 70%
+          );
+          mask-image: linear-gradient(225deg, black 0%, transparent 70%);
+        "
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern
+            id="islamicPatternSuara"
+            width="60"
+            height="60"
+            patternUnits="userSpaceOnUse"
+          >
+            <g fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="14" y="14" width="32" height="32" />
+              <rect
+                x="14"
+                y="14"
+                width="32"
+                height="32"
+                transform="rotate(45 30 30)"
+              />
+              <circle cx="0" cy="0" r="8" />
+              <circle cx="60" cy="0" r="8" />
+              <circle cx="0" cy="60" r="8" />
+              <circle cx="60" cy="60" r="8" />
+            </g>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#islamicPatternSuara)" />
+      </svg>
+
+      <nav
+        class="fixed top-0 inset-x-0 z-50 flex justify-center px-4 pt-5 pointer-events-none"
+      >
+        <div
+          id="navInner"
+          class="pointer-events-auto flex w-full max-w-full items-center justify-between px-12 py-1.5 rounded-full border-y border-transparent font-medium text-krem bg-transparent transition-all duration-500 ease-in-out"
+        >
+          <div><span>Logo</span></div>
+
+          <ul class="flex text-base items-center justify-between gap-2">
+            <li
+              class="nav-link cursor-pointer leading-none rounded-full px-4 py-1 font-medium text-krem transition-colors duration-500 hover:text-gold"
+              data-target="suara-waktu"
+            >
+              Suara & Waktu
+            </li>
+            <li
+              class="nav-link cursor-pointer leading-none rounded-full px-4 py-1 font-medium text-krem transition-colors duration-500 hover:text-gold"
+              data-target="suara-kebaikan"
+            >
+              Suara Kebaikan
+            </li>
+            <li
+              class="nav-link cursor-pointer leading-none rounded-full px-4 py-1 font-medium text-krem transition-colors duration-500 hover:text-gold"
+              data-target="suara-inspirasi"
+            >
+              Suara Inspirasi
+            </li>
+          </ul>
+
+          <div>
+            <img class="w-10" src="./assets/images/suara-ramadhan.svg" alt="" />
+          </div>
+        </div>
+      </nav>
+
+      <div class="relative z-10 mx-auto px-16 pt-28 pb-16">
+        <div class="flex items-end justify-between">
+          <div>
+            <h1
+              class="font-semibold text-5xl text-krem [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
+            >
+              The Calculator
+            </h1>
+            <span class="text-sm text-krem"
+              >Hitung zakat dengan tepat, tunaikan dengan tenang, ibadah jadi
+              ringan.</span
+            >
+
+            <div class="mt-8 flex flex-col gap-3 items-start text-krem">
+              <div class="flex items-center gap-3">
+                <a
+                  href="#hitung-penghasilan"
+                  class="flex items-center gap-2 bg-gold px-4 py-2 rounded-full text-sm text-krem hover:brightness-105 duration-200 cursor-pointer"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-calculator preview-icon"
+                  >
+                    <rect width="16" height="20" x="4" y="2" rx="2" />
+                    <line x1="8" x2="16" y1="6" y2="6" />
+                    <line x1="16" x2="16" y1="14" y2="18" />
+                    <path d="M16 10h.01" />
+                    <path d="M12 10h.01" />
+                    <path d="M8 10h.01" />
+                    <path d="M12 14h.01" />
+                    <path d="M8 14h.01" />
+                    <path d="M12 18h.01" />
+                    <path d="M8 18h.01" />
+                  </svg>
+                  Hitung Zakat Penghasilan
+                </a>
+                <a
+                  href="https://baznas.go.id/"
+                  target="_blank"
+                  rel="noopener"
+                  aria-disabled="true"
+                  class="flex items-center gap-2 bg-white/10 border-y border-white/40 hover:border-white hover:bg-white/15 duration-200 cursor-pointer backdrop-blur-md px-4 py-2 rounded-full text-sm text-krem"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-heart-handshake preview-icon"
+                  >
+                    <path
+                      d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"
+                    />
+                  </svg>
+                  Salurkan zakat
+                </a>
+              </div>
+              <div
+                class="flex mb-2 flex-wrap items-center text-krem/60 text-sm gap-1.5"
+              >
+                <span class="text-krem/60">atau hitung</span>
+                <a
+                  href="#hitung-perusahaan"
+                  class="text-gold underline transition hover:brightness-125"
+                  >Zakat Perusahaan</a
+                >
+                ·
+                <a
+                  href="#hitung-perdagangan"
+                  class="text-gold underline transition hover:brightness-125"
+                  >Zakat Perdagangan</a
+                >
+                ·
+                <a
+                  href="#hitung-emas"
+                  class="text-gold underline transition hover:brightness-125"
+                  >Zakat Emas</a
+                >
+              </div>
+
+              <span class="text-sm flex items-center gap-2 text-krem/60">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#ddaa54"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-shield-check preview-icon"
+                >
+                  <path
+                    d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+                  />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                Salurkan lewat lembaga amil zakat resmi agar sampai kepada yang
+                berhak.</span
+              >
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 items-start max-w-[380px]">
+            <span class="text-krem text-sm text-left"
+              >Nisab Zakat Penghasilan 2026</span
+            >
+            <div
+              class="border-y border-white/40 shadow-md text-krem bg-white/10 backdrop-blur-md rounded-2xl px-4 py-4 max-w-[360px] w-full"
+            >
+              <div class="flex flex-col gap-3 items-start text-krem">
+                <span class="text-gold text-2xl font-medium"
+                  >Rp. 91.681.728 / tahun</span
+                >
+
+                <div class="flex flex-col items-start gap-2 text-sm text-krem">
+                  <div class="flex items-center gap-2">
+                    <span>Rp. 7.640.144 / bulan</span>
+                    |
+                    <span>setara 85 gram emas</span>
+                  </div>
+                  <span class="text-gold text-xs">SK BAZNAS No. 15/2026</span>
+                </div>
+              </div>
+            </div>
+            <span class="text-xs text-krem/60 italic"
+              >*Mengacu pada ketetapan nisab BAZNAS tahun 2026. Nilai nisab
+              dapat berubah mengikuti ketentuan tahun berjalan.</span
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative bg-krem/70 min-h-screen py-12">
+      <!-- PATTERN -->
+      <svg
+        class="pointer-events-none absolute left-0 top-0 z-0 h-[480px] w-[900px] max-w-full text-biru-tua"
+        style="
+          opacity: 0.07;
+          -webkit-mask-image: radial-gradient(
+            ellipse 80% 100% at 0% 0%,
+            black 0%,
+            transparent 100%
+          );
+          mask-image: radial-gradient(
+            ellipse 80% 100% at 0% 0%,
+            black 0%,
+            transparent 100%
+          );
+        "
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern
+            id="islamicPatternNews"
+            width="60"
+            height="60"
+            patternUnits="userSpaceOnUse"
+          >
+            <g fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="14" y="14" width="32" height="32" />
+              <rect
+                x="14"
+                y="14"
+                width="32"
+                height="32"
+                transform="rotate(45 30 30)"
+              />
+              <circle cx="0" cy="0" r="8" />
+              <circle cx="60" cy="0" r="8" />
+              <circle cx="0" cy="60" r="8" />
+              <circle cx="60" cy="60" r="8" />
+            </g>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#islamicPatternNews)" />
+      </svg>
+
+      <section
+        id="hitung"
+        class="mx-auto max-w-5xl justify-start items-start px-16 py-12"
+      >
+        <!-- KONTEN SECTION -->
+        <div class="relative z-10 flex flex-col">
+          <div class="flex flex-col items-start">
+            <h2
+              class="text-biru-tua mb-1 text-2xl font-semibold [text-shadow:0_2px_6px_rgba(0,0,0,0.15)]"
+            >
+              Hitung Zakat
+            </h2>
+            <span class="text-sm max-w-2xl text-biru-tua">
+              Pilih jenis zakat, isi datamu, lalu tekan “Hitung zakat” untuk
+              melihat nisab dan jumlah yang perlu ditunaikan.
+            </span>
+          </div>
+
+          <div id="zk-tabs" role="tablist" class="mt-4 flex items-center gap-3">
+            <button
+              type="button"
+              role="tab"
+              data-tab="penghasilan"
+              aria-selected="true"
+              class="px-4 py-2 rounded-full border border-biru-tua text-biru-tua aria-selected:bg-biru-tua aria-selected:text-krem hover:border-gold hover:text-gold aria-selected:border-biru-tua aria-selected:hover:bg-[#0c3f79] aria-selected:hover:border-biru-hover duration-200 cursor-pointer text-sm"
+            >
+              Penghasilan
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              data-tab="perusahaan"
+              aria-selected="false"
+              class="px-4 py-2 rounded-full border border-biru-tua text-biru-tua aria-selected:bg-biru-tua aria-selected:text-krem hover:border-gold hover:text-gold aria-selected:border-biru-tua aria-selected:hover:bg-[#0c3f79] aria-selected:hover:border-biru-hover duration-200 cursor-pointer text-sm"
+            >
+              Perusahaan
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              data-tab="perdagangan"
+              aria-selected="false"
+              class="px-4 py-2 rounded-full border border-biru-tua text-biru-tua aria-selected:bg-biru-tua aria-selected:text-krem hover:border-gold hover:text-gold aria-selected:border-biru-tua aria-selected:hover:bg-[#0c3f79] aria-selected:hover:border-biru-hover duration-200 cursor-pointer text-sm"
+            >
+              Perdagangan
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              data-tab="emas"
+              aria-selected="false"
+              class="px-4 py-2 rounded-full border border-biru-tua text-biru-tua aria-selected:bg-biru-tua aria-selected:text-krem hover:border-gold hover:text-gold aria-selected:border-biru-tua aria-selected:hover:bg-[#0c3f79] aria-selected:hover:border-biru-hover duration-200 cursor-pointer text-sm"
+            >
+              Emas
+            </button>
+          </div>
+
+          <div class="mt-8 flex items-stretch gap-4 w-full">
+            <div
+              id="zk-form"
+              class="w-full border bg-white/20 backdrop-blur-md rounded-2xl shadow-sm border-biru-tua/40 p-6"
+            >
+              <!-- PENGHASILAN -->
+              <form data-panel="penghasilan" novalidate>
+                <div class="flex flex-col">
+                  <span class="text-lg font-semibold text-biru-tua"
+                    >Zakat Penghasilan</span
+                  >
+                  <span class="text-sm text-biru-tua/60"
+                    >Dari gaji, honor, jasa, dan penghasilan sejenis</span
+                  >
+                </div>
+
+                <div class="text-sm flex flex-col gap-4 mt-6">
+                  <div class="flex items-start flex-col gap-1.5">
+                    <label for="zk-gaji" class="text-biru-tua font-medium"
+                      >Penghasilan utama</label
+                    >
+                    <div class="relative w-full">
+                      <span
+                        class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                      >
+                        Rp.
+                      </span>
+                      <input
+                        id="zk-gaji"
+                        data-key="gaji"
+                        data-type="money"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="0"
+                        type="text"
+                        class="w-full pl-12 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-gold text-biru-tua"
+                      />
+                    </div>
+                    <span class="text-biru-tua/60 text-xs"
+                      >Gaji atau honor tetap</span
+                    >
+                  </div>
+
+                  <div class="flex items-start flex-col gap-1.5">
+                    <label for="zk-lain" class="text-biru-tua font-medium"
+                      >Penghasilan Lain</label
+                    >
+                    <div class="relative w-full">
+                      <span
+                        class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                      >
+                        Rp.
+                      </span>
+                      <input
+                        id="zk-lain"
+                        data-key="lain"
+                        data-type="money"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        type="text"
+                        placeholder="0"
+                        class="w-full pl-12 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-gold text-biru-tua"
+                      />
+                    </div>
+                    <span class="text-biru-tua/60 text-xs"
+                      >Freelance, bonus, THR, dan sejenisnya</span
+                    >
+                  </div>
+                </div>
+
+                <div class="flex items-center mt-6 gap-4">
+                  <button
+                    type="submit"
+                    class="flex items-center justify-center rounded-full bg-biru-tua px-4 py-2 text-sm text-krem duration-200 hover:bg-biru-hover cursor-pointer"
+                  >
+                    Hitung zakat
+                  </button>
+                  <button
+                    type="button"
+                    data-reset
+                    class="text-sm underline text-[#6c6c6c] hover:text-biru-tua duration-200 cursor-pointer"
+                  >
+                    Reset
+                  </button>
+                </div>
+              </form>
+              <!-- END PENGHASILAN -->
+
+              <!-- PERUSAHAAN -->
+              <form data-panel="perusahaan" novalidate>
+                <div class="flex flex-col">
+                  <span class="text-lg font-semibold text-biru-tua"
+                    >Zakat Perusahaan</span
+                  >
+                  <span class="text-sm text-biru-tua/60"
+                    >Dihitung per tahun, sesuai jenis usaha</span
+                  >
+                </div>
+
+                <div class="flex flex-col gap-1.5 mt-6">
+                  <label
+                    id="zk-jenis-label"
+                    class="text-sm text-biru-tua font-medium"
+                    >Jenis perusahaan</label
+                  >
+
+                  <div data-select class="relative">
+                    <!-- nilai yang dibaca zakat.js -->
+                    <input
+                      type="hidden"
+                      id="zk-jenis"
+                      data-key="jenis"
+                      data-type="select"
+                      value="industri"
+                    />
+
+                    <!-- TOMBOL -->
+                    <button
+                      type="button"
+                      data-select-trigger
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                      aria-labelledby="zk-jenis-label"
+                      class="group flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-gray-300 px-3 py-2 text-sm text-biru-tua outline-none transition hover:border-biru-tua/60 focus-visible:border-biru-tua aria-expanded:border-biru-tua"
+                    >
+                      <span data-select-label>Industri</span>
+                      <!-- lucide: chevron-down -->
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="shrink-0 text-biru-tua/60 transition-transform duration-200 group-aria-expanded:rotate-180"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </button>
+
+                    <!-- DAFTAR PILIHAN -->
+                    <ul
+                      data-select-list
+                      role="listbox"
+                      tabindex="-1"
+                      hidden
+                      class="absolute left-0 right-0 z-50 mt-1.5 flex flex-col gap-0.5 rounded-lg border border-gray-200 bg-krem p-1 shadow-lg"
+                    >
+                      <li
+                        role="option"
+                        data-value="industri"
+                        aria-selected="true"
+                        class="group flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm text-biru-tua transition aria-selected:font-medium data-[active=true]:bg-biru-tua/5"
+                      >
+                        <span data-opt-label>Industri</span>
+                        <!-- lucide: check -->
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="text-biru-tua opacity-0 group-aria-selected:opacity-100"
+                        >
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      </li>
+
+                      <li
+                        role="option"
+                        data-value="jasa"
+                        aria-selected="false"
+                        class="group flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm text-biru-tua transition aria-selected:font-medium data-[active=true]:bg-biru-tua/5"
+                      >
+                        <span data-opt-label>Jasa</span>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="text-biru-tua opacity-0 group-aria-selected:opacity-100"
+                        >
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Jasa -->
+                <div
+                  data-show-if="jenis=jasa"
+                  class="text-sm flex flex-col gap-4 mt-4"
+                >
+                  <div class="flex items-start flex-col gap-1.5">
+                    <label for="zk-pendapatan" class="text-biru-tua font-medium"
+                      >Pendapatan sebelum pajak</label
+                    >
+                    <div class="relative w-full">
+                      <span
+                        class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                      >
+                        Rp.
+                      </span>
+                      <input
+                        id="zk-pendapatan"
+                        data-key="pendapatan"
+                        data-type="money"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="0"
+                        type="text"
+                        class="w-full pl-12 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-gold text-biru-tua"
+                      />
+                    </div>
+                    <span class="text-biru-tua/60 text-xs"
+                      >Total pendapatan usaha sebelum dikurangi pajak dalam
+                      periode perhitungan zakat.</span
+                    >
+                  </div>
+                </div>
+                <!-- End Jasa -->
+
+                <!-- Industri -->
+                <div
+                  data-show-if="jenis=industri"
+                  class="text-sm flex flex-col gap-4 mt-4"
+                >
+                  <div class="flex items-start flex-col gap-1.5">
+                    <label for="zk-aktiva" class="text-biru-tua font-medium"
+                      >Aktiva lancar</label
+                    >
+                    <div class="relative w-full">
+                      <span
+                        class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                      >
+                        Rp.
+                      </span>
+                      <input
+                        id="zk-aktiva"
+                        data-key="aktiva"
+                        data-type="money"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="0"
+                        type="text"
+                        class="w-full pl-12 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none text-biru-tua focus:border-gold"
+                      />
+                    </div>
+                    <span class="text-biru-tua/60 text-xs"
+                      >Total aset lancar perusahaan yang meliputi kas, saldo
+                      bank, piutang, dan persediaan</span
+                    >
+                  </div>
+
+                  <div class="flex items-start flex-col gap-1.5">
+                    <label for="zk-pasiva" class="text-biru-tua font-medium"
+                      >Pasiva lancar</label
+                    >
+                    <div class="relative w-full">
+                      <span
+                        class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                      >
+                        Rp.
+                      </span>
+                      <input
+                        id="zk-pasiva"
+                        data-key="pasiva"
+                        data-type="money"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="0"
+                        type="text"
+                        class="w-full pl-12 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none text-biru-tua focus:border-gold"
+                      />
+                    </div>
+                    <span class="text-biru-tua/60 text-xs"
+                      >Jumlah kewajiban perusahaan yang harus dibayarkan dalam
+                      jangka pendek</span
+                    >
+                  </div>
+
+                  <!-- <div class="flex items-start flex-col gap-1.5">
+                  <span class="text-biru-tua font-medium">Jumlah</span>
+                  <div class="relative w-full">
+                    <span
+                      class="absolute left-4 top-1/2 -translate-y-1/2 text-biru-tua"
+                    >
+                      Rp.
+                    </span>
+                    <output
+                      data-computed="jumlah"
+                      class="w-full pl-12 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                    >
+                    </output>
+                  </div>
+                </div> -->
+                </div>
+                <!-- End Industri -->
+                <p class="text-xs text-biru-tua mt-4 italic">
+                  *Berlaku bila sudah mencapai nisab dan telah berjalan satu
+                  tahun (haul).
+                </p>
+                <div class="flex items-center mt-6 gap-4">
+                  <button
+                    type="submit"
+                    class="flex items-center justify-center rounded-full bg-biru-tua px-4 py-2 text-sm text-krem duration-200 hover:bg-biru-hover cursor-pointer"
+                  >
+                    Hitung zakat
+                  </button>
+                  <button
+                    type="button"
+                    data-reset
+                    class="text-sm underline text-[#6c6c6c] hover:text-biru-tua duration-200 cursor-pointer"
+                  >
+                    Reset
+                  </button>
+                </div>
+              </form>
+              <!-- END PERUSAHAAN -->
+
+              <!-- PERDAGANGAN -->
+              <form data-panel="perdagangan" novalidate>
+                <div class="flex flex-col">
+                  <span class="text-lg font-semibold text-biru-tua"
+                    >Zakat Perdagangan</span
+                  >
+                  <span class="text-sm text-biru-tua/60"
+                    >Dari modal usaha dan keuntungan dagang dalam setahun</span
+                  >
+                </div>
+
+                <div class="text-sm flex flex-col gap-4 mt-6">
+                  <div class="flex items-start flex-col gap-1.5">
+                    <label for="zk-aset" class="text-biru-tua font-medium"
+                      >Aset lancar</label
+                    >
+                    <div class="relative w-full">
+                      <span
+                        class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                      >
+                        Rp.
+                      </span>
+                      <input
+                        id="zk-aset"
+                        data-key="aset"
+                        data-type="money"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="0"
+                        type="text"
+                        class="w-full pl-12 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-gold text-biru-tua"
+                      />
+                    </div>
+                    <span class="text-biru-tua/60 text-xs"
+                      >Total aset yang mudah dicairkan, seperti kas, saldo bank,
+                      piutang, dan persediaan barang dagang</span
+                    >
+                  </div>
+
+                  <div class="flex items-start flex-col gap-1.5">
+                    <label for="zk-laba" class="text-biru-tua font-medium"
+                      >Laba</label
+                    >
+                    <div class="relative w-full">
+                      <span
+                        class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                      >
+                        Rp.
+                      </span>
+                      <input
+                        id="zk-laba"
+                        data-key="laba"
+                        data-type="money"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        type="text"
+                        placeholder="0"
+                        class="w-full pl-12 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-gold text-biru-tua"
+                      />
+                    </div>
+                    <span class="text-biru-tua/60 text-xs"
+                      >Keuntungan bersih yang diperoleh dari kegiatan
+                      perdagangan selama satu tahun</span
+                    >
+                  </div>
+
+                  <!-- <div class="flex items-start flex-col gap-1.5">
+                  <label for="zk-laba" class="text-biru-tua font-medium"
+                    >Jumlah</label
+                  >
+                  <div class="relative w-full">
+                    <span
+                      class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                    >
+                      Rp.
+                    </span>
+                    <output
+                      data-computed="jumlah"
+                      class="w-full pl-12 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                    ></output>
+                  </div>
+                  <span class="text-biru-tua/60 text-xs"
+                    >Dihitung otomatis: aset lancar + laba</span
+                  >
+                </div> -->
+                </div>
+                <div class="flex items-center mt-6 gap-4">
+                  <button
+                    type="submit"
+                    class="flex items-center justify-center rounded-full bg-biru-tua px-4 py-2 text-sm text-krem duration-200 hover:bg-biru-hover cursor-pointer"
+                  >
+                    Hitung zakat
+                  </button>
+                  <button
+                    type="button"
+                    data-reset
+                    class="text-sm underline text-[#6c6c6c] hover:text-biru-tua duration-200 cursor-pointer"
+                  >
+                    Reset
+                  </button>
+                </div>
+              </form>
+              <!-- END PERDAGANGAN -->
+
+              <!-- EMAS -->
+              <form data-panel="emas" novalidate>
+                <div class="flex flex-col">
+                  <span class="text-lg font-semibold text-biru-tua"
+                    >Zakat Emas</span
+                  >
+                  <span class="text-sm text-biru-tua/60"
+                    >Nisab emas diukur dengan berat, yaitu 85 gram</span
+                  >
+                </div>
+
+                <div class="text-sm flex flex-col gap-4 mt-6">
+                  <div class="flex items-start flex-col gap-1.5">
+                    <label for="zk-gram" class="text-biru-tua font-medium"
+                      >Jumlah emas yang dimiliki</label
+                    >
+                    <div class="relative w-full">
+                      <input
+                        id="zk-gram"
+                        data-key="gram"
+                        data-type="decimal"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        placeholder="0"
+                        type="text"
+                        class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-gold text-biru-tua"
+                      />
+
+                      <span
+                        class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500"
+                      >
+                        gram
+                      </span>
+                    </div>
+                    <span class="text-biru-tua/60 text-xs"
+                      >Total berat emas yang dimiliki dalam satuan gram</span
+                    >
+                  </div>
+
+                  <div class="flex items-start flex-col gap-1.5">
+                    <label for="zk-harga" class="text-biru-tua font-medium"
+                      >Harga emas per gram</label
+                    >
+                    <div class="relative w-full">
+                      <span
+                        class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                      >
+                        Rp.
+                      </span>
+                      <input
+                        id="zk-harga"
+                        data-key="harga"
+                        data-type="money"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        type="text"
+                        placeholder="0"
+                        class="w-full pl-12 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-gold text-biru-tua"
+                      />
+                    </div>
+                    <span class="text-biru-tua/60 text-xs"
+                      >Harga per gram saat emas dijual kembali ke toko emas
+                      <span class="italic">(buyback)</span> hari ini</span
+                    >
+                  </div>
+
+                  <p class="text-xs text-biru-tua italic">
+                    *Berlaku bila emas sudah dimiliki lebih dari satu tahun
+                    (haul).
+                  </p>
+                  <div class="flex items-center mt-2 gap-4">
+                    <button
+                      type="submit"
+                      class="flex items-center justify-center rounded-full bg-biru-tua px-4 py-2 text-sm text-krem duration-200 hover:bg-biru-hover cursor-pointer"
+                    >
+                      Hitung zakat
+                    </button>
+                    <button
+                      type="button"
+                      data-reset
+                      class="text-sm underline text-[#6c6c6c] hover:text-biru-tua duration-200 cursor-pointer"
+                    >
+                      Reset
+                    </button>
+                  </div>
+                </div>
+              </form>
+              <!-- END EMAS -->
+            </div>
+
+            <!-- HASIL PERHITUNGAN -->
+            <div
+              id="zk-result"
+              data-status="kosong"
+              aria-live="polite"
+              class="group relative h-full overflow-hidden rounded-2xl p-6 shadow-sm w-full text-sm bg-biru-tua text-krem"
+            >
+              <!-- PATTERN -->
+              <svg
+                class="pointer-events-none absolute inset-0 z-0 h-full w-full text-gold"
+                style="
+                  opacity: 0.15;
+                  -webkit-mask-image: radial-gradient(
+                    ellipse 90% 70% at 100% 0%,
+                    black 0%,
+                    transparent 100%
+                  );
+                  mask-image: radial-gradient(
+                    ellipse 90% 70% at 100% 0%,
+                    black 0%,
+                    transparent 100%
+                  );
+                "
+                aria-hidden="true"
+              >
+                <defs>
+                  <pattern
+                    id="hasilperhitungan"
+                    width="60"
+                    height="60"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <g fill="none" stroke="currentColor" stroke-width="1">
+                      <rect x="14" y="14" width="32" height="32" />
+                      <rect
+                        x="14"
+                        y="14"
+                        width="32"
+                        height="32"
+                        transform="rotate(45 30 30)"
+                      />
+                      <circle cx="0" cy="0" r="8" />
+                      <circle cx="60" cy="0" r="8" />
+                      <circle cx="0" cy="60" r="8" />
+                      <circle cx="60" cy="60" r="8" />
+                    </g>
+                  </pattern>
+                </defs>
+                <rect
+                  width="100%"
+                  height="100%"
+                  fill="url(#hasilperhitungan)"
+                />
+              </svg>
+
+              <div class="relative z-10 flex h-full flex-col">
+                <div class="text-xl font-medium mb-4">
+                  <span>Hasil Perhitungan</span>
+                </div>
+
+                <!-- ===== KEADAAN AWAL ===== -->
+                <div id="zk-idle" class="flex flex-col gap-5">
+                  <div class="flex items-start gap-3">
+                    <span
+                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect width="16" height="20" x="4" y="2" rx="2" />
+                        <line x1="8" x2="16" y1="6" y2="6" />
+                        <line x1="16" x2="16" y1="14" y2="18" />
+                        <path d="M16 10h.01" />
+                        <path d="M12 10h.01" />
+                        <path d="M8 10h.01" />
+                        <path d="M12 14h.01" />
+                        <path d="M8 14h.01" />
+                        <path d="M12 18h.01" />
+                        <path d="M8 18h.01" />
+                      </svg>
+                    </span>
+                    <div class="flex flex-col">
+                      <span class="font-medium">Belum ada perhitungan</span>
+                      <span id="zk-idle-msg" class="text-xs text-krem/60"
+                        >Isi data lalu tekan “Hitung zakat”</span
+                      >
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="text-xs text-gold">Ketentuan</span>
+                    <div id="zk-info" class="mt-2 flex flex-col gap-1"></div>
+                  </div>
+
+                  <div class="rounded-xl border border-krem/10 bg-white/5 p-4">
+                    <span class="text-xs text-krem/60">Contoh</span>
+                    <p id="zk-example-text" class="mt-1"></p>
+                    <button
+                      type="button"
+                      id="zk-example"
+                      class="mt-3 text-xs text-gold underline cursor-pointer"
+                    >
+                      Coba dengan contoh ini
+                    </button>
+                  </div>
+                </div>
+
+                <!-- ===== HASIL ===== -->
+                <div id="zk-content" hidden>
+                  <div id="zk-rows" class="flex flex-col gap-1"></div>
+
+                  <div id="zk-progress" class="mt-4">
+                    <div
+                      class="h-1 rounded-full bg-krem/15 mb-1 overflow-hidden"
+                    >
+                      <div
+                        id="zk-bar"
+                        class="h-full rounded-full bg-gold transition-all duration-300"
+                        style="width: 0%"
+                      ></div>
+                    </div>
+                    <span
+                      id="zk-progress-text"
+                      class="text-xs text-krem/60"
+                    ></span>
+                  </div>
+
+                  <div class="border border-krem/15 my-6"></div>
+
+                  <div class="flex flex-col">
+                    <span
+                      id="zk-status"
+                      class="text-xs text-krem/60 group-data-[status=wajib]:text-gold"
+                    ></span>
+                    <span id="zk-label" class="text-xs mt-3">Zakat Anda</span>
+                    <span
+                      id="zk-amount"
+                      class="text-gold text-3xl font-semibold opacity-40 transition group-data-[status=wajib]:opacity-100"
+                      >Rp. 0</span
+                    >
+                    <span id="zk-formula" class="text-xs text-krem/60"></span>
+                  </div>
+                </div>
+
+                <!-- ===== TOMBOL SALURKAN (muncul setelah dihitung) ===== -->
+                <div id="zk-pay-wrap" hidden class="mt-auto pt-4">
+                  <a
+                    id="zk-pay"
+                    href="https://baznas.go.id/"
+                    target="_blank"
+                    rel="noopener"
+                    aria-disabled="true"
+                    class="flex items-center gap-2 bg-white/10 border-y border-white/40 hover:border-white hover:bg-white/15 duration-200 cursor-pointer backdrop-blur-md px-4 py-2 rounded-full w-full justify-center text-sm text-krem aria-disabled:opacity-40 aria-disabled:pointer-events-none"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="lucide lucide-heart-handshake preview-icon"
+                    >
+                      <path
+                        d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"
+                      />
+                    </svg>
+                    Salurkan zakat
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <template id="tpl-row">
+          <div class="flex items-center justify-between">
+            <span data-f="k" class="text-krem/60"></span>
+            <span data-f="v"></span>
+          </div>
+        </template>
+      </section>
+    </main>
+
+    <script type="module" src="/js/zakat.js"></script>
+    <script src="/js/nav.js" defer></script>
+  </body>
+</html>

@@ -12,7 +12,7 @@ elList.after(sentinel);
 
 let reqId = 0;
 let observer;
-let state = null; // { nomor, total, next, loading, myReq }
+let state = null; // { nomor, total, last, next, loading }
 
 /* ===== AUDIO PER AYAT ===== */
 const AUTO_LANJUT = true; // true: selesai satu ayat, lanjut otomatis ke ayat berikutnya
@@ -61,7 +61,6 @@ function toggleAyat(li, a) {
     else audio.pause();
     return;
   }
-  // matikan audio satu surat penuh
   resetRow(cur?.li);
   cur = { li, a };
   li.dataset.active = "true";
@@ -95,7 +94,7 @@ function bindAudio(li, a) {
 async function ayatBerikutnya(li) {
   for (let i = 0; i < 10; i++) {
     if (li.nextElementSibling) return li.nextElementSibling;
-    if (!state || state.next > state.total) return null;
+    if (!state || state.next > state.last) return null;
     await loadMore(state);
     if (!li.nextElementSibling) await new Promise((r) => setTimeout(r, 300));
   }
@@ -133,20 +132,175 @@ audio.addEventListener("ended", async () => {
   }
 });
 
+/* ===== RENTANG AYAT (per 10 ayat) ===== */
+const RANGE_SIZE = 10;
+
+const rangesOf = (total) => {
+  const out = [];
+  for (let f = 1; f <= total; f += RANGE_SIZE) {
+    out.push({ from: f, to: Math.min(f + RANGE_SIZE - 1, total) });
+  }
+  return out;
+};
+const rangeLabel = (r) => (r.from === r.to ? `${r.from}` : `${r.from}-${r.to}`);
+const isAll = (r, total) => r.from === 1 && r.to === total;
+const hashFor = (nomor, r, total) =>
+  isAll(r, total) ? `#surat-${nomor}` : `#surat-${nomor}/${r.from}-${r.to}`;
+
+// rentang yang tidak valid (misalnya hash diketik manual) dianggap "semua ayat"
+function normalizeRange(req, total) {
+  const all = { from: 1, to: total };
+  if (!req) return all;
+  return (
+    rangesOf(total).find((r) => r.from === req.from && r.to === req.to) ?? all
+  );
+}
+
+/* ===== DROPDOWN (pilih surat / pilih rentang ayat) ===== */
+const norm = (s) =>
+  String(s ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+
+const dd = {
+  surat: { btn: $("pick-surat-btn"), panel: $("pick-surat-panel") },
+  ayat: { btn: $("pick-ayat-btn"), panel: $("pick-ayat-panel") },
+};
+const tplSurat = $("pick-surat-item");
+const tplAyat = $("pick-ayat-item");
+let pickerAll = [];
+let pickerNomor = 0;
+
+function centerCurrent(ul) {
+  const el = ul.querySelector('[aria-current="true"]');
+  if (el) ul.scrollTop = el.offsetTop - ul.clientHeight / 2;
+}
+
+function toggleDD(key) {
+  for (const [k, d] of Object.entries(dd)) {
+    const open = k === key ? d.panel.classList.contains("hidden") : false;
+    d.panel.classList.toggle("hidden", !open);
+    d.btn.setAttribute("aria-expanded", String(open));
+    if (!open) continue;
+    if (k === "surat") {
+      $("pick-surat-search").value = "";
+      renderSuratList();
+      centerCurrent($("pick-surat-list"));
+      $("pick-surat-search").focus();
+    } else {
+      centerCurrent($("pick-ayat-list"));
+    }
+  }
+}
+
+function renderSuratList(q = "") {
+  const key = norm(q);
+  const list = key
+    ? pickerAll.filter(
+        (s) =>
+          norm(s.latin).includes(key) ||
+          norm(s.arti).includes(key) ||
+          String(s.nomor) === q.trim(),
+      )
+    : pickerAll;
+
+  const ul = $("pick-surat-list");
+  if (!list.length) {
+    const li = document.createElement("li");
+    li.className = "px-3 py-3 text-sm text-biru-tua";
+    li.textContent = "Surat tidak ditemukan.";
+    ul.replaceChildren(li);
+    return;
+  }
+
+  ul.replaceChildren(
+    ...list.map((s) => {
+      const a = tplSurat.content.firstElementChild.cloneNode(true);
+      const set = (f, v) => {
+        const el = a.querySelector(`[data-f="${f}"]`);
+        if (el) el.textContent = v ?? "";
+      };
+      a.href = `#surat-${s.nomor}`;
+      a.setAttribute("aria-current", String(s.nomor === pickerNomor));
+      set("nomor", pad(s.nomor));
+      set("latin", s.latin ?? "-");
+      set("meta", `${s.arti ?? ""} · ${s.ayat} ayat`);
+      set("arab", s.arab ?? "");
+      const li = document.createElement("li");
+      li.appendChild(a);
+      return li;
+    }),
+  );
+}
+
+function renderAyatList(s, range) {
+  const ul = $("pick-ayat-list");
+  if (s.ayat <= RANGE_SIZE) return ul.replaceChildren(); // Al-Fatihah dst.: tak ada pilihan
+
+  const items = [
+    { label: "Semua ayat", sub: `1-${s.ayat}`, r: { from: 1, to: s.ayat } },
+    ...rangesOf(s.ayat).map((r) => ({
+      label: rangeLabel(r),
+      sub: `${r.to - r.from + 1} ayat`,
+      r,
+    })),
+  ];
+
+  ul.replaceChildren(
+    ...items.map(({ label, sub, r }) => {
+      const a = tplAyat.content.firstElementChild.cloneNode(true);
+      a.href = hashFor(s.nomor, r, s.ayat);
+      a.setAttribute(
+        "aria-current",
+        String(r.from === range.from && r.to === range.to),
+      );
+      a.querySelector('[data-f="label"]').textContent = label;
+      a.querySelector('[data-f="sub"]').textContent = sub;
+      const li = document.createElement("li");
+      li.appendChild(a);
+      return li;
+    }),
+  );
+}
+
+dd.surat.btn.addEventListener("click", () => toggleDD("surat"));
+dd.ayat.btn.addEventListener("click", () => toggleDD("ayat"));
+for (const d of Object.values(dd)) {
+  d.panel.addEventListener("click", (e) => {
+    if (e.target.closest("a")) toggleDD(null); // memilih item: tutup panel
+  });
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-dd]")) toggleDD(null);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") toggleDD(null);
+});
+$("pick-surat-search").addEventListener("input", (e) =>
+  renderSuratList(e.target.value),
+);
+$("pick-surat-search").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") $("pick-surat-list").querySelector("a")?.click();
+});
+
 /* ===== TAMPILAN SURAT ===== */
-function renderHead(s) {
+function renderHead(s, range) {
   $("sh-arab").textContent = s.arab;
   $("sh-latin").textContent = `${s.latin}`;
   $("sh-meta").textContent = [s.arti, s.tipe, `${s.ayat} ayat`]
     .filter(Boolean)
     .join(" · ");
-
-  audio.pause();
-  audio.src = s.audio || "";
-  audio.classList.toggle("hidden", !s.audio);
   document.title = `${s.latin} · Al-Qur'an`;
+
+  // tombol pilihan di atas
+  $("pick-surat-label").textContent = s.latin;
+  $("pick-ayat-label").textContent = `Ayat ${rangeLabel(range)}`;
+  const banyak = s.ayat > RANGE_SIZE;
+  $("pick-ayat-btn").disabled = !banyak;
+  $("pick-ayat-chevron").classList.toggle("hidden", !banyak);
 }
 
+// navigasi surat sebelumnya / berikutnya (di atas)
 function renderNav(all, s) {
   const set = (el, x, label) => {
     el.classList.toggle("hidden", !x);
@@ -165,6 +319,48 @@ function renderNav(all, s) {
     all.find((x) => x.nomor === s.nomor + 1),
     (x) => `${x.latin} →`,
   );
+}
+
+// navigasi di bawah daftar ayat: rentang sebelumnya / berikutnya,
+// dan di ujung (atau saat "semua ayat") pindah ke surat sebelumnya / berikutnya
+function renderRangeNav(all, s, range) {
+  const ranges = rangesOf(s.ayat);
+  const idx = isAll(range, s.ayat)
+    ? -1
+    : ranges.findIndex((r) => r.from === range.from && r.to === range.to);
+
+  const prevSurat = all.find((x) => x.nomor === s.nomor - 1);
+  const nextSurat = all.find((x) => x.nomor === s.nomor + 1);
+
+  let prev = null;
+  if (idx > 0) {
+    prev = {
+      href: hashFor(s.nomor, ranges[idx - 1], s.ayat),
+      text: `← Ayat ${rangeLabel(ranges[idx - 1])}`,
+    };
+  } else if (prevSurat) {
+    prev = { href: `#surat-${prevSurat.nomor}`, text: `← ${prevSurat.latin}` };
+  }
+
+  let next = null;
+  if (idx >= 0 && idx < ranges.length - 1) {
+    next = {
+      href: hashFor(s.nomor, ranges[idx + 1], s.ayat),
+      text: `Ayat ${rangeLabel(ranges[idx + 1])} →`,
+    };
+  } else if (nextSurat) {
+    next = { href: `#surat-${nextSurat.nomor}`, text: `${nextSurat.latin} →` };
+  }
+
+  const set = (el, item) => {
+    el.classList.toggle("hidden", !item);
+    if (item) {
+      el.href = item.href;
+      el.textContent = item.text;
+    }
+  };
+  set($("range-prev"), prev);
+  set($("range-next"), next);
 }
 
 function appendAyat(rows) {
@@ -190,11 +386,11 @@ const nearViewport = () =>
   sentinel.getBoundingClientRect().top < window.innerHeight + 600;
 
 async function loadMore(st) {
-  if (st !== state || st.loading || st.next > st.total) return;
+  if (st !== state || st.loading || st.next > st.last) return;
   st.loading = true;
 
   const from = st.next;
-  const to = Math.min(from + AYAT_PER_HALAMAN - 1, st.total);
+  const to = Math.min(from + AYAT_PER_HALAMAN - 1, st.last);
   elStatus.textContent = "Memuat ayat...";
   elStatus.onclick = null;
 
@@ -214,7 +410,7 @@ async function loadMore(st) {
   }
 
   st.loading = false;
-  if (st.next > st.total) return observer?.disconnect();
+  if (st.next > st.last) return observer?.disconnect();
   if (nearViewport()) loadMore(st);
 }
 
@@ -224,9 +420,11 @@ export function stopAudio() {
   cur = null;
 }
 
-export async function showSurah(nomor) {
+// rangeReq: { from, to } dari hash, atau null untuk semua ayat
+export async function showSurah(nomor, rangeReq = null) {
   const myReq = ++reqId;
   stopAudio();
+  toggleDD(null);
   observer?.disconnect();
   state = null;
   elList.replaceChildren();
@@ -238,10 +436,24 @@ export async function showSurah(nomor) {
     if (myReq !== reqId) return;
     const s = all.find((x) => x.nomor === nomor);
     if (!s) throw new Error("Surat tidak ditemukan");
-    renderHead(s);
-    renderNav(all, s);
 
-    const st = (state = { nomor, total: s.ayat, next: 1, loading: false });
+    const range = normalizeRange(rangeReq, s.ayat);
+    pickerAll = all;
+    pickerNomor = s.nomor;
+
+    renderHead(s, range);
+    renderNav(all, s);
+    renderSuratList();
+    renderAyatList(s, range);
+    renderRangeNav(all, s, range);
+
+    const st = (state = {
+      nomor,
+      total: s.ayat,
+      last: range.to,
+      next: range.from,
+      loading: false,
+    });
     observer = new IntersectionObserver(
       (entries) => entries[0].isIntersecting && loadMore(st),
       { rootMargin: "600px" },

@@ -96,7 +96,7 @@
       ></div>
 
       <nav
-        class="fixed top-0 inset-x-0 z-50 flex justify-center px-4 pt-5 pointer-events-none"
+        class="fixed top-0 inset-x-0 z-40 flex justify-center px-4 pt-5 pointer-events-none"
       >
         <div
           id="navInner"
@@ -132,7 +132,7 @@
       </nav>
 
       <!-- Teks (mandiri) -->
-      <div class="relative z-40 px-16 mt-20 flex flex-col gap-2">
+      <div class="relative z-35 px-16 mt-20 flex flex-col gap-2">
         <h1
           class="font-medium font-heading text-[#FFF9E5] text-6xl leading-tight [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
         >
@@ -208,17 +208,17 @@
         <!-- ===== MODAL LOKASI ===== -->
         <div
           id="loc-modal"
-          class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+          class="hidden fixed inset-0 z-50 items-center justify-center bg-black/10 backdrop-blur-sm p-4"
         >
           <div
-            class="w-full max-w-md rounded-2xl border border-white/30 bg-neutral-900/90 text-white shadow-xl p-5 flex flex-col gap-4"
+            class="w-full max-w-md rounded-2xl border-y border-white/40 bg-krem text-biru-tua shadow-xl p-5 flex flex-col gap-4"
           >
             <div class="flex items-center justify-between">
               <h2 class="text-lg font-semibold">Pilih Lokasi</h2>
               <button
                 type="button"
                 id="btn-close-modal"
-                class="text-2xl leading-none text-white/70 hover:text-white cursor-pointer"
+                class="text-2xl leading-none text-biru-tua cursor-pointer"
                 aria-label="Tutup"
               >
                 &times;
@@ -228,9 +228,25 @@
             <button
               type="button"
               id="btn-gps"
-              class="rounded-xl bg-white/15 hover:bg-white/25 transition px-3 py-2 text-sm text-left cursor-pointer"
+              class="rounded-full w-fit items-center flex gap-2 border border-biru-tua text-biru-tua hover:bg-biru-tua hover:text-krem transition px-4 py-2 text-sm cursor-pointer"
             >
-              📍 Gunakan lokasi saya
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Gunakan lokasi saya
             </button>
 
             <div class="flex gap-2">
@@ -238,18 +254,18 @@
                 id="loc-input"
                 type="text"
                 placeholder="Cari kota, mis. Surabaya"
-                class="flex-1 rounded-xl bg-white/10 border border-white/30 px-3 py-2 text-sm outline-none focus:border-[#ddaa54]"
+                class="flex-1 rounded-full bg-white/10 border border-black/10 px-3 pl-4 py-2 text-sm outline-none focus:border-[#ddaa54]"
               />
               <button
                 type="button"
                 id="btn-search"
-                class="rounded-xl bg-[#ddaa54] text-black font-medium px-4 py-2 text-sm cursor-pointer"
+                class="rounded-full bg-biru-tua text-krem font-medium px-6 py-2 text-sm cursor-pointer hover:bg-biru-hover duration-200"
               >
                 Cari
               </button>
             </div>
 
-            <p id="modal-status" class="text-xs text-white/60 hidden"></p>
+            <p id="modal-status" class="text-xs text-biru-tua hidden"></p>
             <ul
               id="loc-results"
               class="flex flex-col gap-1 max-h-60 overflow-y-auto"
@@ -266,7 +282,7 @@
         <svg
           class="pointer-events-none absolute -inset-[25%] z-0 h-[150%] w-[140%] text-gold"
           style="
-            opacity: 0.12;
+            opacity: 0.15;
             -webkit-mask-image: radial-gradient(
               circle at center,
               black 45%,
@@ -577,7 +593,7 @@
       <svg
         class="pointer-events-none absolute inset-0 z-0 h-full w-full text-gold"
         style="
-          opacity: 0.12;
+          opacity: 0.15;
           -webkit-mask-image:
             linear-gradient(
               to bottom,
@@ -703,7 +719,7 @@
             class="relative w-full h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
           >
             <img
-              src="./assets/images/the-calculator.jpg"
+              src="./assets/images/the-calculator.webp"
               alt="Jadwal salat dan berbuka puasa"
               class="h-full w-full object-cover"
             />
@@ -724,7 +740,8 @@
                 Hitung akumulasi zakat dan tunaikan kewajibanmu di bulan Ramadan
               </span>
 
-              <button
+              <a
+                href="/the-calculator.html"
                 class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
               >
                 <span>Selengkapnya</span>
@@ -744,7 +761,7 @@
                   <path d="M18 8L22 12L18 16" />
                   <path d="M2 12H22" />
                 </svg>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -818,7 +835,7 @@
             black 0%,
             transparent 70%
           );
-          mask-image: linear-gradient(225deg, black 0%, transparent 70%);
+          mask-image: linear-gradient(225deg, black 0%, transparent 90%);
         "
         aria-hidden="true"
       >
@@ -854,7 +871,7 @@
           class="flex gap-1 flex-col items-center justify-center text-center"
         >
           <h2
-            class="text-biru-tua mb-1 text-5xl font-medium [text-shadow:0_4px_12px_rgba(0,0,0,0.20)]"
+            class="text-biru-tua mb-1 text-5xl font-semibold [text-shadow:0_4px_12px_rgba(0,0,0,0.20)]"
           >
             Suara Kebaikan
           </h2>
