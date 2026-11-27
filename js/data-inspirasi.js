@@ -49,7 +49,7 @@ function renderTabs() {
       const active = key === current;
       const cls = active
         ? "bg-gold text-krem border-gold"
-        : "border-white/20 text-krem hover:border-gold hover:text-gold";
+        : "border-white/20 text-krem hover:border-gold hover:text-gold duration-200";
       return `<button type="button" data-key="${key}" class="cursor-pointer rounded-full border px-4 py-2 text-sm leading-none transition ${cls}">${labels[key]}</button>`;
     })
     .join("");

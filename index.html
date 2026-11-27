@@ -18,7 +18,8 @@
   </head>
   <body>
     <header
-      class="relative py-12 text-white overflow-hidden bg-biru-tua min-h-screen"
+      data-bk-watch
+      class="relative px-6 py-12 lg:px-16 text-white overflow-hidden bg-biru-tua min-h-screen"
     >
       <svg
         viewBox="0 0 1200 300"
@@ -96,7 +97,7 @@
       ></div>
 
       <nav
-        class="fixed top-0 inset-x-0 z-40 flex justify-center px-4 pt-5 pointer-events-none"
+        class="fixed hidden top-0 inset-x-0 z-40 flex justify-center px-4 pt-5 pointer-events-none"
       >
         <div
           id="navInner"
@@ -132,18 +133,18 @@
       </nav>
 
       <!-- Teks (mandiri) -->
-      <div class="relative z-35 px-16 mt-20 flex flex-col gap-2">
+      <div class="relative z-35 mt-20 flex flex-col gap-2">
         <h1
-          class="font-medium font-heading text-[#FFF9E5] text-6xl leading-tight [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
+          class="font-medium font-heading text-krem text-4xl xl:text-6xl leading-tight [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
         >
           Ramadhan Kareem, <br />1448 Hijriah
         </h1>
-        <span class="font-semibold text-2xl text-gold"
-          >Lorem ipsum dolor sit amet.</span
+        <span class="font-medium text-base text-gold"
+          >Menyambut bulan yang selalu dinanti</span
         >
         <p class="text-sm text-krem">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. <br />Quis
-          aperiam dolorum a dicta sequi!
+          Sebulan untuk kembali pelan-pelan pada waktu, Al-Qur'an, <br />
+          dan kebaikan
         </p>
 
         <div
@@ -154,7 +155,7 @@
             <button
               type="button"
               id="btn-open-modal"
-              class="flex items-center gap-1 cursor-pointer hover:opacity-80 transition w-fit"
+              class="flex items-center gap-1 cursor-pointer hover:brightness-115 transition w-fit"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -204,79 +205,11 @@
             <span id="event-label" class="text-[12px] text-krem/60"> </span>
           </div>
         </div>
-
-        <!-- ===== MODAL LOKASI ===== -->
-        <div
-          id="loc-modal"
-          class="hidden fixed inset-0 z-50 items-center justify-center bg-black/10 backdrop-blur-sm p-4"
-        >
-          <div
-            class="w-full max-w-md rounded-2xl border-y border-white/40 bg-krem text-biru-tua shadow-xl p-5 flex flex-col gap-4"
-          >
-            <div class="flex items-center justify-between">
-              <h2 class="text-lg font-semibold">Pilih Lokasi</h2>
-              <button
-                type="button"
-                id="btn-close-modal"
-                class="text-2xl leading-none text-biru-tua cursor-pointer"
-                aria-label="Tutup"
-              >
-                &times;
-              </button>
-            </div>
-
-            <button
-              type="button"
-              id="btn-gps"
-              class="rounded-full w-fit items-center flex gap-2 border border-biru-tua text-biru-tua hover:bg-biru-tua hover:text-krem transition px-4 py-2 text-sm cursor-pointer"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-                />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              Gunakan lokasi saya
-            </button>
-
-            <div class="flex gap-2">
-              <input
-                id="loc-input"
-                type="text"
-                placeholder="Cari kota, mis. Surabaya"
-                class="flex-1 rounded-full bg-white/10 border border-black/10 px-3 pl-4 py-2 text-sm outline-none focus:border-[#ddaa54]"
-              />
-              <button
-                type="button"
-                id="btn-search"
-                class="rounded-full bg-biru-tua text-krem font-medium px-6 py-2 text-sm cursor-pointer hover:bg-biru-hover duration-200"
-              >
-                Cari
-              </button>
-            </div>
-
-            <p id="modal-status" class="text-xs text-biru-tua hidden"></p>
-            <ul
-              id="loc-results"
-              class="flex flex-col gap-1 max-h-60 overflow-y-auto"
-            ></ul>
-          </div>
-        </div>
       </div>
 
       <!-- Foto dalam frame ornamen + pattern -->
       <div
-        class="absolute right-[4%] top-1/2 z-10 h-[500px] w-[500px] -translate-y-1/2"
+        class="absolute bottom-16 left-1/2 z-10 h-[350px] w-[350px] -translate-x-1/2 xl:bottom-auto xl:left-auto xl:right-[4%] xl:top-1/2 xl:h-[500px] xl:w-[500px] xl:translate-x-0 xl:-translate-y-1/2"
       >
         <!-- Pattern di sekeliling frame -->
         <svg
@@ -427,863 +360,1217 @@
         />
       </svg>
     </header>
-    <!-- 
+
+    <main class="">
+      <!-- 
     SECTION NEWS -->
-    <section id="news" class="relative bg-krem/70 scroll-mt-24">
-      <!-- PATTERN -->
-      <svg
-        class="pointer-events-none absolute inset-0 z-0 h-full w-full text-biru-tua"
-        style="
-          opacity: 0.07;
-          -webkit-mask-image: linear-gradient(
-            135deg,
-            black 0%,
-            transparent 70%
-          );
-          mask-image: linear-gradient(135deg, black 0%, transparent 70%);
-        "
-        aria-hidden="true"
-      >
-        <defs>
-          <pattern
-            id="islamicPatternNews"
-            width="60"
-            height="60"
-            patternUnits="userSpaceOnUse"
-          >
-            <g fill="none" stroke="currentColor" stroke-width="1">
-              <rect x="14" y="14" width="32" height="32" />
-              <rect
-                x="14"
-                y="14"
-                width="32"
-                height="32"
-                transform="rotate(45 30 30)"
-              />
-              <circle cx="0" cy="0" r="8" />
-              <circle cx="60" cy="0" r="8" />
-              <circle cx="0" cy="60" r="8" />
-              <circle cx="60" cy="60" r="8" />
-            </g>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#islamicPatternNews)" />
-      </svg>
-
-      <!-- KONTEN SECTION -->
-      <div class="relative z-10 mx-auto px-16 py-24">
-        <div class="flex items-end justify-between gap-6">
-          <div class="flex flex-col items-start text-start">
-            <h2
-              class="text-biru-tua mb-1 text-4xl font-semibold [text-shadow:0_2px_6px_rgba(0,0,0,0.15)]"
-            >
-              Baca Juga di Bulan Penuh Berkah
-            </h2>
-            <span class="text-gold text-base">
-              Fitur digital dengan konten reminder yang relevan untuk kamu
-            </span>
-          </div>
-
-          <!-- Kontrol -->
-          <div id="newsControls" class="flex items-center gap-3">
-            <button
-              id="newsPrev"
-              aria-label="Berita sebelumnya"
-              class="grid size-8 place-items-center rounded-full border border-biru-tua/60 text-biru-tua transition hover:bg-biru-tua hover:text-white duration-200 cursor-pointer disabled:pointer-events-none disabled:opacity-30"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-            </button>
-            <button
-              id="newsNext"
-              aria-label="Berita berikutnya"
-              class="grid size-8 place-items-center rounded-full border border-biru-tua/60 text-biru-tua transition hover:bg-biru-tua hover:text-white cursor-pointer duration-200 disabled:pointer-events-none disabled:opacity-30"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Track kartu (diisi lewat JS) -->
-        <div
-          id="newsTrack"
-          class="mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        ></div>
-
-        <!-- Desain kartu berita -->
-        <template id="newsCardTpl">
-          <a
-            data-url
-            class="flex w-[calc((100%-4.5rem)/4)] shrink-0 snap-start flex-col"
-          >
-            <div
-              class="relative h-[200px] w-full overflow-hidden rounded-2xl border border-transparent shadow-xs duration-200 hover:border-gold"
-            >
-              <div
-                class="absolute inset-0 z-10 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
-              ></div>
-              <img
-                data-img
-                class="h-full w-full rounded-2xl object-cover"
-                alt=""
-              />
-              <span
-                data-kategori
-                class="absolute bottom-4 left-4 z-20 text-sm text-gold"
-              ></span>
-            </div>
-
-            <p
-              data-judul
-              class="mt-1 mb-2 line-clamp-3 text-base font-medium text-biru-tua"
-            ></p>
-
-            <span class="flex items-center gap-2 text-sm font-medium text-gold">
-              Baca selengkapnya
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="translate-y-0.5"
-              >
-                <path d="M18 8L22 12L18 16" />
-                <path d="M2 12H22" />
-              </svg>
-            </span>
-          </a>
-        </template>
-      </div>
-    </section>
-
-    <!-- SECTION SUARA & WAKTU -->
-    <section
-      id="suara-waktu"
-      class="relative overflow-hidden scroll-mt-24 min-h-screen bg-biru-tua"
-    >
-      <!-- PATTERN -->
-      <svg
-        class="pointer-events-none absolute inset-0 z-0 h-full w-full text-gold"
-        style="
-          opacity: 0.15;
-          -webkit-mask-image:
-            linear-gradient(
-              to bottom,
-              transparent,
-              black 25%,
-              black 75%,
-              transparent
-            ),
-            radial-gradient(
-              ellipse 90% 90% at 25% 45%,
-              black 40%,
-              transparent 90%
+      <section id="news" class="relative bg-krem/70">
+        <!-- PATTERN -->
+        <svg
+          class="pointer-events-none absolute inset-0 z-0 h-full w-full text-biru-tua"
+          style="
+            opacity: 0.07;
+            -webkit-mask-image: linear-gradient(
+              135deg,
+              black 0%,
+              transparent 70%
             );
-          -webkit-mask-composite: source-in;
-          mask-image:
-            linear-gradient(
-              to bottom,
-              transparent,
-              black 25%,
-              black 75%,
-              transparent
-            ),
-            radial-gradient(
-              ellipse 90% 90% at 25% 45%,
-              black 40%,
-              transparent 90%
-            );
-          mask-composite: intersect;
-        "
-        aria-hidden="true"
-      >
-        <defs>
-          <pattern
-            id="islamicPatternSuara"
-            width="60"
-            height="60"
-            patternUnits="userSpaceOnUse"
-          >
-            <g fill="none" stroke="currentColor" stroke-width="1">
-              <rect x="14" y="14" width="32" height="32" />
-              <rect
-                x="14"
-                y="14"
-                width="32"
-                height="32"
-                transform="rotate(45 30 30)"
-              />
-              <circle cx="0" cy="0" r="8" />
-              <circle cx="60" cy="0" r="8" />
-              <circle cx="0" cy="60" r="8" />
-              <circle cx="60" cy="60" r="8" />
-            </g>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#islamicPatternSuara)" />
-      </svg>
-
-      <!-- KONTEN SECTION -->
-      <div class="relative z-10 mx-auto px-16 py-24">
-        <div class="flex flex-col items-center justify-center text-center">
-          <h2
-            class="text-krem mb-1 text-5xl font-semibold [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
-          >
-            <span class="">Suara</span> & Waktu
-          </h2>
-          <span class="text-gold text-base"
-            >Fitur digital dengan konten reminder yang relevan untuk kamu</span
-          >
-        </div>
-
-        <div class="grid grid-cols-3 gap-12 mt-8">
-          <!-- konten 1 -->
-          <div
-            class="relative w-full h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
-          >
-            <img
-              src="./assets/images/the-reminder.webp"
-              alt="Jadwal salat dan berbuka puasa"
-              class="h-full w-full object-cover"
-            />
-
-            <!-- overlay hitam -->
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
-            ></div>
-
-            <!-- teks -->
-            <div
-              class="absolute bottom-0 left-0 z-10 flex flex-col gap-1 p-6 text-white"
-            >
-              <span class="text-2xl font-semibold text-gold">The Reminder</span>
-              <span class="text-sm max-w-md text-white/90">
-                Jadwal solat, berbuka puasa serta sahur dari beragam daerah di
-                Indonesia.
-              </span>
-              <a
-                href="/the-reminder.html"
-                class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
-              >
-                <span>Selengkapnya</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="shrink-0"
-                  aria-hidden="true"
-                >
-                  <path d="M18 8L22 12L18 16" />
-                  <path d="M2 12H22" />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- konten 2 -->
-          <div
-            class="relative w-full h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
-          >
-            <img
-              src="./assets/images/the-calculator.webp"
-              alt="Jadwal salat dan berbuka puasa"
-              class="h-full w-full object-cover"
-            />
-
-            <!-- overlay hitam -->
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
-            ></div>
-
-            <!-- teks -->
-            <div
-              class="absolute bottom-0 left-0 z-10 flex flex-col gap-1 p-6 text-white"
-            >
-              <span class="text-2xl font-semibold text-gold"
-                >The Calculator</span
-              >
-              <span class="text-sm max-w-md text-white/90">
-                Hitung akumulasi zakat dan tunaikan kewajibanmu di bulan Ramadan
-              </span>
-
-              <a
-                href="/the-calculator.html"
-                class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
-              >
-                <span>Selengkapnya</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="shrink-0"
-                  aria-hidden="true"
-                >
-                  <path d="M18 8L22 12L18 16" />
-                  <path d="M2 12H22" />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- konten 3 -->
-          <div
-            class="relative w-full h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
-          >
-            <img
-              src="./assets/images/the-direction.webp"
-              alt="Jadwal salat dan berbuka puasa"
-              class="h-full w-full object-cover"
-            />
-
-            <!-- overlay hitam -->
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
-            ></div>
-
-            <!-- teks -->
-            <div
-              class="absolute bottom-0 left-0 z-10 flex flex-col gap-1 p-6 text-white"
-            >
-              <span class="text-2xl font-semibold text-gold"
-                >The Direction</span
-              >
-              <span class="text-sm max-w-md text-white/90">
-                Ruang untuk berhenti sejenak, merenung, dan memahami diri lebih
-                dalam.
-              </span>
-
-              <a
-                href="/the-direction.html"
-                class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
-              >
-                <span>Selengkapnya</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="shrink-0"
-                  aria-hidden="true"
-                >
-                  <path d="M18 8L22 12L18 16" />
-                  <path d="M2 12H22" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION SUARA KEBAIKAN -->
-    <section
-      id="suara-kebaikan"
-      class="relative scroll-mt-24 min-h-screen bg-krem/60"
-    >
-      <!-- PATTERN -->
-      <svg
-        class="pointer-events-none absolute inset-0 z-0 h-full w-full text-biru-tua"
-        style="
-          opacity: 0.07;
-          -webkit-mask-image: linear-gradient(
-            225deg,
-            black 0%,
-            transparent 70%
-          );
-          mask-image: linear-gradient(225deg, black 0%, transparent 90%);
-        "
-        aria-hidden="true"
-      >
-        <defs>
-          <pattern
-            id="islamicPatternKebaikan"
-            width="60"
-            height="60"
-            patternUnits="userSpaceOnUse"
-          >
-            <g fill="none" stroke="currentColor" stroke-width="1">
-              <rect x="14" y="14" width="32" height="32" />
-              <rect
-                x="14"
-                y="14"
-                width="32"
-                height="32"
-                transform="rotate(45 30 30)"
-              />
-              <circle cx="0" cy="0" r="8" />
-              <circle cx="60" cy="0" r="8" />
-              <circle cx="0" cy="60" r="8" />
-              <circle cx="60" cy="60" r="8" />
-            </g>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#islamicPatternKebaikan)" />
-      </svg>
-
-      <!-- KONTEN SECTION -->
-      <div class="relative z-10 mx-auto px-16 py-24">
-        <div
-          class="flex gap-1 flex-col items-center justify-center text-center"
+            mask-image: linear-gradient(135deg, black 0%, transparent 70%);
+          "
+          aria-hidden="true"
         >
-          <h2
-            class="text-biru-tua mb-1 text-5xl font-semibold [text-shadow:0_4px_12px_rgba(0,0,0,0.20)]"
-          >
-            Suara Kebaikan
-          </h2>
-          <span class="text-gold text-base"
-            >Tempat Berkumpulnya Aksi Nyata Dan Kisah Berbagi</span
-          >
-        </div>
-
-        <div class="grid grid-cols-2 gap-12 mt-8">
-          <!-- konten 1 -->
-          <div
-            class="relative w-full h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
-          >
-            <img
-              src="./assets/images/the-direction.webp"
-              alt="Jadwal salat dan berbuka puasa"
-              class="h-full w-full object-cover"
-            />
-
-            <!-- overlay hitam -->
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
-            ></div>
-
-            <!-- teks -->
-            <div
-              class="absolute bottom-0 left-0 z-10 flex items-end gap-8 p-6 text-white"
+          <defs>
+            <pattern
+              id="islamicPatternNews"
+              width="60"
+              height="60"
+              patternUnits="userSpaceOnUse"
             >
-              <div class="flex flex-col gap-1">
-                <span class="text-2xl font-semibold text-gold"
-                  >Berbuka, Bercanda!</span
-                >
-                <span class="text-sm max-w-md text-white/90">
-                  Program offline event yang mengajak audiens untuk menikmati
-                  momen buka puasa
-                </span>
-              </div>
+              <g fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="14" y="14" width="32" height="32" />
+                <rect
+                  x="14"
+                  y="14"
+                  width="32"
+                  height="32"
+                  transform="rotate(45 30 30)"
+                />
+                <circle cx="0" cy="0" r="8" />
+                <circle cx="60" cy="0" r="8" />
+                <circle cx="0" cy="60" r="8" />
+                <circle cx="60" cy="60" r="8" />
+              </g>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#islamicPatternNews)" />
+        </svg>
 
-              <button
-                class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
+        <!-- KONTEN SECTION -->
+        <div class="relative z-10 mx-auto px-6 py-12 xl:px-16 xl:py-24">
+          <div class="flex items-end justify-between gap-6">
+            <div class="flex flex-col items-start text-start">
+              <h2
+                class="text-biru-tua w-full mb-1 text-2xl xl:text-5xl font-semibold [text-shadow:0_2px_6px_rgba(0,0,0,0.15)]"
               >
-                <span>Selengkapnya</span>
+                Baca Juga di Bulan Penuh Berkah
+              </h2>
+              <span class="text-gold text-base">
+                Fitur digital dengan konten reminder yang relevan untuk kamu
+              </span>
+            </div>
+
+            <!-- Kontrol -->
+            <div id="newsControls" class="flex items-center gap-3">
+              <button
+                id="newsPrev"
+                aria-label="Berita sebelumnya"
+                class="grid size-8 place-items-center rounded-full border border-biru-tua/60 text-biru-tua transition hover:bg-biru-tua hover:text-white duration-200 cursor-pointer disabled:pointer-events-none disabled:opacity-30"
+              >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
+                  width="18"
+                  height="18"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  class="shrink-0"
-                  aria-hidden="true"
                 >
-                  <path d="M18 8L22 12L18 16" />
-                  <path d="M2 12H22" />
+                  <path d="m15 18-6-6 6-6" />
                 </svg>
               </button>
-            </div>
-          </div>
-          <!-- konten 2 -->
-          <div
-            class="relative w-full h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
-          >
-            <img
-              src="./assets/images/the-direction.webp"
-              alt="Jadwal salat dan berbuka puasa"
-              class="h-full w-full object-cover"
-            />
-
-            <!-- overlay hitam -->
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
-            ></div>
-
-            <!-- teks -->
-            <div
-              class="absolute bottom-0 left-0 z-10 flex items-end gap-8 p-6 text-white"
-            >
-              <div class="flex flex-col gap-1">
-                <span class="text-2xl font-semibold text-gold"
-                  >Berbuka, Bercanda!</span
-                >
-                <span class="text-sm max-w-md text-white/90">
-                  Program offline event yang mengajak audiens untuk menikmati
-                  momen buka puasa
-                </span>
-              </div>
-
               <button
-                class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
+                id="newsNext"
+                aria-label="Berita berikutnya"
+                class="grid size-8 place-items-center rounded-full border border-biru-tua/60 text-biru-tua transition hover:bg-biru-tua hover:text-white cursor-pointer duration-200 disabled:pointer-events-none disabled:opacity-30"
               >
-                <span>Selengkapnya</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
+                  width="18"
+                  height="18"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  class="shrink-0"
-                  aria-hidden="true"
                 >
-                  <path d="M18 8L22 12L18 16" />
-                  <path d="M2 12H22" />
+                  <path d="m9 18 6-6-6-6" />
                 </svg>
               </button>
             </div>
           </div>
 
-          <!-- konten 3 -->
+          <!-- Track kartu (diisi lewat JS) -->
           <div
-            class="relative w-full h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
-          >
-            <img
-              src="./assets/images/the-direction.webp"
-              alt="Jadwal salat dan berbuka puasa"
-              class="h-full w-full object-cover"
-            />
-
-            <!-- overlay hitam -->
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
-            ></div>
-
-            <!-- teks -->
-            <div
-              class="absolute bottom-0 left-0 z-10 flex items-end gap-8 p-6 text-white"
-            >
-              <div class="flex flex-col gap-1">
-                <span class="text-2xl font-semibold text-gold"
-                  >Mudik Corner</span
-                >
-                <span class="text-sm max-w-md text-white/90">
-                  Mudik Corner adalah program offline event yang dikemas melalui
-                  mini exhibition area
-                </span>
-              </div>
-
-              <button
-                class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
-              >
-                <span>Selengkapnya</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="shrink-0"
-                  aria-hidden="true"
-                >
-                  <path d="M18 8L22 12L18 16" />
-                  <path d="M2 12H22" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- konten 4 -->
-          <div
-            class="relative w-full h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
-          >
-            <img
-              src="./assets/images/the-direction.webp"
-              alt="Jadwal salat dan berbuka puasa"
-              class="h-full w-full object-cover"
-            />
-
-            <!-- overlay hitam -->
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
-            ></div>
-
-            <!-- teks -->
-            <div
-              class="absolute bottom-0 left-0 z-10 flex items-end gap-8 p-6 text-white"
-            >
-              <div class="flex flex-col gap-1">
-                <span class="text-2xl font-semibold text-gold"
-                  >Communitimes</span
-                >
-                <span class="text-sm max-w-md text-white/90">
-                  Program aktivasi bersama komunitas untuk mendistribusikan CSR
-                  program, dan sudut pandang dari orang sekitar.
-                </span>
-              </div>
-
-              <button
-                class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
-              >
-                <span>Selengkapnya</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="shrink-0"
-                  aria-hidden="true"
-                >
-                  <path d="M18 8L22 12L18 16" />
-                  <path d="M2 12H22" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION SUARA INSPIRASI -->
-    <section
-      id="suara-inspirasi"
-      class="relative overflow-hidden scroll-mt-24 min-h-screen bg-biru-tua"
-    >
-      <!-- PATTERN: kiri jelas -> kanan memudar -->
-      <svg
-        class="pointer-events-none absolute inset-0 z-0 h-full w-full text-gold"
-        style="
-          opacity: 0.15;
-          -webkit-mask-image: linear-gradient(
-            to left,
-            black 0%,
-            transparent 100%
-          );
-          mask-image: linear-gradient(to left, black 0%, transparent 100%);
-        "
-        aria-hidden="true"
-      >
-        <defs>
-          <pattern
-            id="islamicPatternFrame"
-            width="60"
-            height="60"
-            patternUnits="userSpaceOnUse"
-          >
-            <g fill="none" stroke="currentColor" stroke-width="1">
-              <!-- bintang 8 sudut -->
-              <rect x="14" y="14" width="32" height="32" />
-              <rect
-                x="14"
-                y="14"
-                width="32"
-                height="32"
-                transform="rotate(45 30 30)"
-              />
-              <!-- lingkaran penghubung di sudut tile -->
-              <circle cx="0" cy="0" r="8" />
-              <circle cx="60" cy="0" r="8" />
-              <circle cx="0" cy="60" r="8" />
-              <circle cx="60" cy="60" r="8" />
-            </g>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#islamicPatternFrame)" />
-      </svg>
-
-      <!-- KONTEN SECTION -->
-      <div
-        class="flex items-stretch justify-between gap-16 relative z-10 mx-auto px-16 py-24"
-      >
-        <!-- kolom kiri -->
-        <div
-          class="flex max-w-md shrink-0 flex-col items-start justify-between text-start"
-        >
-          <div class="flex flex-col gap-1">
-            <h2
-              class="text-krem mb-1 text-5xl font-semibold [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
-            >
-              Suara Inspirasi
-            </h2>
-            <span class="text-gold text-base"
-              >Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam,
-              dolor quaerat expedita deleniti harum consequatur nobis!</span
-            >
-
-            <!-- TAB KATEGORI -->
-            <div id="tabs" class="mt-6 flex flex-wrap gap-2"></div>
-          </div>
-
-          <!-- PREV / NEXT -->
-          <div class="mt-auto flex items-center gap-3">
-            <button
-              id="btn-prev"
-              type="button"
-              aria-label="Sebelumnya"
-              class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-y border-white/40 bg-white/20 text-white backdrop-blur-lg transition hover:bg-white/30 disabled:cursor-not-allowed disabled:opacity-30"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M6 8L2 12L6 16" />
-                <path d="M2 12H22" />
-              </svg>
-            </button>
-            <button
-              id="btn-next"
-              type="button"
-              aria-label="Berikutnya"
-              class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-y border-white/40 bg-white/20 text-white backdrop-blur-lg transition hover:bg-white/30 disabled:cursor-not-allowed disabled:opacity-30"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M18 8L22 12L18 16" />
-                <path d="M2 12H22" />
-              </svg>
-            </button>
-            <span id="counter" class="text-sm text-white/70"></span>
-          </div>
-        </div>
-
-        <div class="flex min-w-0 flex-col gap-5">
-          <!-- SLIDER -->
-          <div
-            id="track"
-            class="flex w-[600px] snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            id="newsTrack"
+            class="mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           ></div>
 
-          <!-- Desain kartu inspirasi -->
-          <template id="reminderCardTpl">
-            <div
-              class="h-[450px] w-72 shrink-0 snap-start overflow-hidden rounded-2xl border border-transparent shadow-xl duration-200 hover:border-gold"
+          <!-- Desain kartu berita -->
+          <template id="newsCardTpl">
+            <a
+              data-url
+              class="flex w-[calc((100%-4.5rem)/1)] xl:w-[calc((100%-4.5rem)/4)] shrink-0 snap-start flex-col"
             >
-              <img data-img alt="" class="h-full w-full object-cover" />
-            </div>
+              <div
+                class="relative h-[200px] w-full overflow-hidden rounded-2xl border border-transparent shadow-xs duration-200 hover:border-gold"
+              >
+                <div
+                  class="absolute inset-0 z-10 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
+                ></div>
+                <img
+                  data-img
+                  class="h-full w-full rounded-2xl object-cover"
+                  alt=""
+                />
+                <span
+                  data-kategori
+                  class="absolute bottom-4 left-4 z-20 text-sm text-gold"
+                ></span>
+              </div>
+
+              <p
+                data-judul
+                class="mt-1 mb-2 line-clamp-3 text-base font-medium text-biru-tua"
+              ></p>
+
+              <span
+                class="flex items-center gap-2 text-sm font-medium text-gold"
+              >
+                Baca selengkapnya
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="translate-y-0.5"
+                >
+                  <path d="M18 8L22 12L18 16" />
+                  <path d="M2 12H22" />
+                </svg>
+              </span>
+            </a>
           </template>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- <footer class="h-[200px] text-xs px-16">
-      <div class="flex gap-4 justify-between items-center border">
-        <div class="max-w-xs">
-          <span
-            >Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-            Voluptatem, pariatur.</span
+      <!-- SECTION SUARA & WAKTU -->
+      <section
+        id="suara-waktu"
+        class="relative overflow-hidden min-h-screen bg-biru-tua"
+      >
+        <!-- PATTERN -->
+        <svg
+          class="pointer-events-none absolute inset-0 z-0 h-full w-full text-gold"
+          style="
+            opacity: 0.15;
+            -webkit-mask-image:
+              linear-gradient(
+                to bottom,
+                transparent,
+                black 25%,
+                black 75%,
+                transparent
+              ),
+              radial-gradient(
+                ellipse 90% 90% at 25% 45%,
+                black 40%,
+                transparent 90%
+              );
+            -webkit-mask-composite: source-in;
+            mask-image:
+              linear-gradient(
+                to bottom,
+                transparent,
+                black 25%,
+                black 75%,
+                transparent
+              ),
+              radial-gradient(
+                ellipse 90% 90% at 25% 45%,
+                black 40%,
+                transparent 90%
+              );
+            mask-composite: intersect;
+          "
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern
+              id="islamicPatternSuara"
+              width="60"
+              height="60"
+              patternUnits="userSpaceOnUse"
+            >
+              <g fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="14" y="14" width="32" height="32" />
+                <rect
+                  x="14"
+                  y="14"
+                  width="32"
+                  height="32"
+                  transform="rotate(45 30 30)"
+                />
+                <circle cx="0" cy="0" r="8" />
+                <circle cx="60" cy="0" r="8" />
+                <circle cx="0" cy="60" r="8" />
+                <circle cx="60" cy="60" r="8" />
+              </g>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#islamicPatternSuara)" />
+        </svg>
+
+        <!-- KONTEN SECTION -->
+        <div class="relative z-10 mx-auto px-6 py-12 xl:px-16 xl:py-24">
+          <div class="flex flex-col items-center justify-center text-center">
+            <h2
+              class="text-krem mb-1 text-2xl xl:text-5xl font-semibold [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
+            >
+              <span class="">Suara</span> & Waktu
+            </h2>
+            <span class="text-gold text-base"
+              >Fitur digital dengan konten reminder yang relevan untuk
+              kamu</span
+            >
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-12 mt-8">
+            <!-- konten 1 -->
+            <div
+              class="relative w-full h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
+            >
+              <img
+                src="./assets/images/the-reminder.webp"
+                alt="Jadwal salat dan berbuka puasa"
+                class="h-full w-full object-cover"
+              />
+
+              <!-- overlay hitam -->
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
+              ></div>
+
+              <!-- teks -->
+              <div
+                class="absolute bottom-0 left-0 z-10 flex flex-col gap-1 p-6 text-white"
+              >
+                <span class="text-xl xl:text-2xl font-semibold text-gold"
+                  >The Reminder</span
+                >
+                <span class="text-sm max-w-md text-white/90">
+                  Jadwal solat, berbuka puasa serta sahur dari beragam daerah di
+                  Indonesia.
+                </span>
+                <a
+                  href="/the-reminder.html"
+                  class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
+                >
+                  <span>Selengkapnya</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 8L22 12L18 16" />
+                    <path d="M2 12H22" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- konten 2 -->
+            <div
+              class="relative w-full h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
+            >
+              <img
+                src="./assets/images/the-calculator.webp"
+                alt="Jadwal salat dan berbuka puasa"
+                class="h-full w-full object-cover"
+              />
+
+              <!-- overlay hitam -->
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
+              ></div>
+
+              <!-- teks -->
+              <div
+                class="absolute bottom-0 left-0 z-10 flex flex-col gap-1 p-6 text-white"
+              >
+                <span class="text-xl xl:text-2xl font-semibold text-gold"
+                  >The Calculator</span
+                >
+                <span class="text-sm max-w-md text-white/90">
+                  Hitung akumulasi zakat dan tunaikan kewajibanmu di bulan
+                  Ramadan
+                </span>
+
+                <a
+                  href="/the-calculator.html"
+                  class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
+                >
+                  <span>Selengkapnya</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 8L22 12L18 16" />
+                    <path d="M2 12H22" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- konten 3 -->
+            <div
+              class="relative w-full h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
+            >
+              <img
+                src="./assets/images/the-direction.webp"
+                alt="Jadwal salat dan berbuka puasa"
+                class="h-full w-full object-cover"
+              />
+
+              <!-- overlay hitam -->
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
+              ></div>
+
+              <!-- teks -->
+              <div
+                class="absolute bottom-0 left-0 z-10 flex flex-col gap-1 p-6 text-white"
+              >
+                <span class="text-xl xl:text-2xl font-semibold text-gold"
+                  >The Direction</span
+                >
+                <span class="text-sm max-w-md text-white/90">
+                  Ruang untuk berhenti sejenak, merenung, dan memahami diri
+                  lebih dalam.
+                </span>
+
+                <a
+                  href="/the-direction.html"
+                  class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
+                >
+                  <span>Selengkapnya</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 8L22 12L18 16" />
+                    <path d="M2 12H22" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION SUARA KEBAIKAN -->
+      <section id="suara-kebaikan" class="relative min-h-screen bg-krem/60">
+        <!-- PATTERN -->
+        <svg
+          class="pointer-events-none absolute inset-0 z-0 h-full w-full text-biru-tua"
+          style="
+            opacity: 0.07;
+            -webkit-mask-image: linear-gradient(
+              225deg,
+              black 0%,
+              transparent 70%
+            );
+            mask-image: linear-gradient(225deg, black 0%, transparent 90%);
+          "
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern
+              id="islamicPatternKebaikan"
+              width="60"
+              height="60"
+              patternUnits="userSpaceOnUse"
+            >
+              <g fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="14" y="14" width="32" height="32" />
+                <rect
+                  x="14"
+                  y="14"
+                  width="32"
+                  height="32"
+                  transform="rotate(45 30 30)"
+                />
+                <circle cx="0" cy="0" r="8" />
+                <circle cx="60" cy="0" r="8" />
+                <circle cx="0" cy="60" r="8" />
+                <circle cx="60" cy="60" r="8" />
+              </g>
+            </pattern>
+          </defs>
+          <rect
+            width="100%"
+            height="100%"
+            fill="url(#islamicPatternKebaikan)"
+          />
+        </svg>
+
+        <!-- KONTEN SECTION -->
+        <div class="relative z-10 mx-auto px-6 py-12 xl:px-16 xl:py-24">
+          <div
+            class="flex gap-1 flex-col items-center justify-center text-center"
+          >
+            <h2
+              class="text-biru-tua mb-1 text-2xl xl:text-5xl font-semibold [text-shadow:0_4px_12px_rgba(0,0,0,0.20)]"
+            >
+              Suara Kebaikan
+            </h2>
+            <span class="text-gold text-base"
+              >Tempat Berkumpulnya Aksi Nyata Dan Kisah Berbagi</span
+            >
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-12 mt-8">
+            <!-- konten 1 -->
+            <div
+              class="relative w-full h-[300px] xl:h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
+            >
+              <img
+                src="./assets/images/the-direction.webp"
+                alt="Jadwal salat dan berbuka puasa"
+                class="h-full w-full object-cover"
+              />
+
+              <!-- overlay hitam -->
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
+              ></div>
+
+              <!-- teks -->
+              <div
+                class="absolute bottom-0 left-0 z-10 flex flex-col items-start xl:flex-row xl:items-end xl:gap-8 p-6 text-white"
+              >
+                <div class="flex flex-col gap-1">
+                  <span class="text-2xl font-semibold text-gold"
+                    >Berbuka, Bercanda!</span
+                  >
+                  <span class="text-sm max-w-md text-white/90">
+                    Program offline event yang mengajak audiens untuk menikmati
+                    momen buka puasa
+                  </span>
+                </div>
+
+                <button
+                  class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
+                >
+                  <span>Selengkapnya</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 8L22 12L18 16" />
+                    <path d="M2 12H22" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <!-- konten 2 -->
+            <div
+              class="relative w-full h-[300px] xl:h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
+            >
+              <img
+                src="./assets/images/the-direction.webp"
+                alt="Jadwal salat dan berbuka puasa"
+                class="h-full w-full object-cover"
+              />
+
+              <!-- overlay hitam -->
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
+              ></div>
+
+              <!-- teks -->
+              <div
+                class="absolute bottom-0 left-0 z-10 flex flex-col items-start xl:flex-row xl:items-end xl:gap-8 p-6 text-white"
+              >
+                <div class="flex flex-col gap-1">
+                  <span class="text-2xl font-semibold text-gold"
+                    >Berbuka, Bercanda!</span
+                  >
+                  <span class="text-sm max-w-md text-white/90">
+                    Program offline event yang mengajak audiens untuk menikmati
+                    momen buka puasa
+                  </span>
+                </div>
+
+                <button
+                  class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
+                >
+                  <span>Selengkapnya</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 8L22 12L18 16" />
+                    <path d="M2 12H22" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- konten 3 -->
+            <div
+              class="relative w-full h-[300px] xl:h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
+            >
+              <img
+                src="./assets/images/the-direction.webp"
+                alt="Jadwal salat dan berbuka puasa"
+                class="h-full w-full object-cover"
+              />
+
+              <!-- overlay hitam -->
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
+              ></div>
+
+              <!-- teks -->
+              <div
+                class="absolute bottom-0 left-0 z-10 flex flex-col items-start xl:flex-row xl:items-end xl:gap-8 p-6 text-white"
+              >
+                <div class="flex flex-col gap-1">
+                  <span class="text-2xl font-semibold text-gold"
+                    >Mudik Corner</span
+                  >
+                  <span class="text-sm max-w-md text-white/90">
+                    Mudik Corner adalah program offline event yang dikemas
+                    melalui mini exhibition area
+                  </span>
+                </div>
+
+                <button
+                  class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
+                >
+                  <span>Selengkapnya</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 8L22 12L18 16" />
+                    <path d="M2 12H22" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- konten 4 -->
+            <div
+              class="relative w-full h-[300px] xl:h-[400px] overflow-hidden rounded-2xl shadow-xl duration-200 border border-transparent hover:border-gold"
+            >
+              <img
+                src="./assets/images/the-direction.webp"
+                alt="Jadwal salat dan berbuka puasa"
+                class="h-full w-full object-cover"
+              />
+
+              <!-- overlay hitam -->
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
+              ></div>
+
+              <!-- teks -->
+              <div
+                class="absolute bottom-0 left-0 z-10 flex flex-col items-start xl:flex-row xl:items-end xl:gap-8 p-6 text-white"
+              >
+                <div class="flex flex-col gap-1">
+                  <span class="text-2xl font-semibold text-gold"
+                    >Communitimes</span
+                  >
+                  <span class="text-sm max-w-md text-white/90">
+                    Program aktivasi bersama komunitas untuk mendistribusikan
+                    CSR program, dan sudut pandang dari orang sekitar.
+                  </span>
+                </div>
+
+                <button
+                  class="cursor-pointer inline-flex items-center justify-center gap-2 h-9 px-5 w-fit mt-3 rounded-full text-sm leading-none bg-white/20 border-y border-white/40 backdrop-blur-lg hover:border-white hover:bg-white/25 duration-200"
+                >
+                  <span>Selengkapnya</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 8L22 12L18 16" />
+                    <path d="M2 12H22" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION SUARA INSPIRASI -->
+      <section
+        id="suara-inspirasi"
+        class="relative overflow-hidden min-h-screen bg-biru-tua"
+      >
+        <!-- PATTERN: kiri jelas -> kanan memudar -->
+        <svg
+          class="pointer-events-none absolute inset-0 z-0 h-full w-full text-gold"
+          style="
+            opacity: 0.15;
+            -webkit-mask-image: linear-gradient(
+              to left,
+              black 0%,
+              transparent 100%
+            );
+            mask-image: linear-gradient(to left, black 0%, transparent 100%);
+          "
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern
+              id="islamicPatternFrame"
+              width="60"
+              height="60"
+              patternUnits="userSpaceOnUse"
+            >
+              <g fill="none" stroke="currentColor" stroke-width="1">
+                <!-- bintang 8 sudut -->
+                <rect x="14" y="14" width="32" height="32" />
+                <rect
+                  x="14"
+                  y="14"
+                  width="32"
+                  height="32"
+                  transform="rotate(45 30 30)"
+                />
+                <!-- lingkaran penghubung di sudut tile -->
+                <circle cx="0" cy="0" r="8" />
+                <circle cx="60" cy="0" r="8" />
+                <circle cx="0" cy="60" r="8" />
+                <circle cx="60" cy="60" r="8" />
+              </g>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#islamicPatternFrame)" />
+        </svg>
+
+        <!-- KONTEN SECTION -->
+        <div
+          class="flex flex-col xl:flex-row items-stretch justify-between gap-6 xl:gap-16 relative z-10 mx-auto px-6 py-12 xl:px-16 xl:py-24"
+        >
+          <!-- kolom kiri -->
+          <div
+            class="flex max-w-md shrink-0 flex-col items-start justify-between text-start"
+          >
+            <div class="flex flex-col gap-1">
+              <h2
+                class="text-krem mb-1 text-2xl xl:text-5xl font-semibold [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
+              >
+                Suara Inspirasi
+              </h2>
+              <span class="text-gold text-base"
+                >Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam,
+                dolor quaerat expedita deleniti harum consequatur nobis!</span
+              >
+
+              <!-- TAB KATEGORI -->
+              <div id="tabs" class="mt-6 flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- PREV / NEXT -->
+            <div class="mt-auto hidden xl:flex items-center gap-3">
+              <button
+                id="btn-prev"
+                type="button"
+                aria-label="Sebelumnya"
+                class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-y border-white/40 bg-white/20 text-white backdrop-blur-lg transition hover:bg-white/30 disabled:cursor-not-allowed disabled:opacity-30"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 8L2 12L6 16" />
+                  <path d="M2 12H22" />
+                </svg>
+              </button>
+              <button
+                id="btn-next"
+                type="button"
+                aria-label="Berikutnya"
+                class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-y border-white/40 bg-white/20 text-white backdrop-blur-lg transition hover:bg-white/30 disabled:cursor-not-allowed disabled:opacity-30"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 8L22 12L18 16" />
+                  <path d="M2 12H22" />
+                </svg>
+              </button>
+              <!-- <span id="counter" class="text-sm text-white/70"></span> -->
+            </div>
+          </div>
+
+          <div class="flex min-w-0 flex-col gap-5">
+            <!-- SLIDER -->
+            <div
+              id="track"
+              class="flex xl:w-[600px] snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            ></div>
+
+            <!-- PREV / NEXT -->
+            <div class="mt-auto flex xl:hidden items-center gap-3">
+              <button
+                id="btn-prev"
+                type="button"
+                aria-label="Sebelumnya"
+                class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-y border-white/40 bg-white/20 text-white backdrop-blur-lg transition hover:bg-white/30 disabled:cursor-not-allowed disabled:opacity-30"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 8L2 12L6 16" />
+                  <path d="M2 12H22" />
+                </svg>
+              </button>
+              <button
+                id="btn-next"
+                type="button"
+                aria-label="Berikutnya"
+                class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-y border-white/40 bg-white/20 text-white backdrop-blur-lg transition hover:bg-white/30 disabled:cursor-not-allowed disabled:opacity-30"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 8L22 12L18 16" />
+                  <path d="M2 12H22" />
+                </svg>
+              </button>
+              <!-- <span id="counter" class="text-sm text-white/70"></span> -->
+            </div>
+
+            <!-- Desain kartu inspirasi -->
+            <template id="reminderCardTpl">
+              <div
+                class="h-[450px] w-72 shrink-0 snap-start overflow-hidden rounded-2xl border border-transparent shadow-xl duration-200 hover:border-gold"
+              >
+                <img data-img alt="" class="h-full w-full object-cover" />
+              </div>
+            </template>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLOATING BUTTON -->
+      <div
+        id="bk-fab"
+        hidden
+        class="fixed bottom-4 right-4 z-50 pb-[env(safe-area-inset-bottom)]"
+      >
+        <!-- KARTU (terbuka saat tombol diklik) -->
+        <div
+          id="bk-panel"
+          hidden
+          class="absolute bottom-full right-0 mb-3 w-64 rounded-2xl border border-white/15 bg-krem p-4 text-sm text-biru-tua shadow-xl"
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-medium">Waktu berikutnya</span>
+            <button
+              type="button"
+              id="bk-close"
+              aria-label="Tutup"
+              class="text-biru-tua/60 transition hover:text-biru-tua cursor-pointer"
+            >
+              <!-- lucide: x -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="mt-3 flex flex-col text-sm gap-1">
+            <div class="flex items-center justify-between">
+              <span class="text-biru-tua/60">Imsak</span>
+              <span id="bk-imsak">--.--</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-biru-tua/60">Maghrib</span>
+              <span id="bk-maghrib">--.--</span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-biru-tua/60">Lokasi</span>
+              <span id="bk-loc" class="truncate text-right">—</span>
+            </div>
+          </div>
+
+          <a
+            href="imsakiyah.html"
+            class="mt-3 block text-xs text-gold underline transition hover:brightness-125"
+            >Lihat jadwal imsakiyah</a
+          >
+          <button
+            type="button"
+            id="bk-hide"
+            class="mt-3 text-xs text-biru-tua/60 underline transition hover:text-biru-tua cursor-pointer"
+          >
+            Sembunyikan
+          </button>
+        </div>
+
+        <!-- TOMBOL -->
+        <button
+          type="button"
+          id="bk-toggle"
+          aria-expanded="false"
+          aria-label="Hitung mundur menuju waktu berikutnya"
+          class="flex items-center gap-3 rounded-full bg-krem backdrop-blur-3xl px-6 py-2 text-gold shadow-xl transition hover:bg-[#f1e9d0] cursor-pointer"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="shrink-0 text-gold"
+          >
+            <path d="M12 10V2" />
+            <path d="m4.93 10.93 1.41 1.41" />
+            <path d="M2 18h2" />
+            <path d="M20 18h2" />
+            <path d="m19.07 10.93-1.41 1.41" />
+            <path d="M22 22H2" />
+            <path d="m16 6-4 4-4-4" />
+            <path d="M16 18a4 4 0 0 0-8 0" />
+          </svg>
+
+          <span class="flex flex-col items-start gap-0.5 text-left">
+            <span
+              id="bk-time"
+              class="text-lg font-medium leading-tight tabular-nums"
+              >--:--:--</span
+            >
+
+            <span
+              id="bk-label"
+              class="text-xs leading-tight text-biru-tua font-medium"
+            ></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- ===== MODAL LOKASI ===== -->
+      <div
+        id="loc-modal"
+        class="hidden fixed inset-0 z-50 items-center justify-center bg-black/10 backdrop-blur-sm p-4"
+      >
+        <div
+          class="w-full max-w-md rounded-2xl border-y border-white/40 bg-krem text-biru-tua shadow-xl p-5 flex flex-col gap-4"
+        >
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold">Pilih Lokasi</h2>
+            <button
+              type="button"
+              id="btn-close-modal"
+              class="text-2xl leading-none text-biru-tua cursor-pointer"
+              aria-label="Tutup"
+            >
+              &times;
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="btn-gps"
+            class="rounded-full w-fit items-center flex gap-2 border border-biru-tua text-biru-tua hover:bg-biru-tua hover:text-krem transition px-4 py-2 text-sm cursor-pointer"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+              />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Gunakan lokasi saya
+          </button>
+
+          <div class="flex gap-2">
+            <input
+              id="loc-input"
+              type="text"
+              placeholder="Cari kota, mis. Surabaya"
+              class="flex-1 rounded-full bg-white/10 border border-black/10 px-3 pl-4 py-2 text-sm outline-none focus:border-[#ddaa54]"
+            />
+            <button
+              type="button"
+              id="btn-search"
+              class="rounded-full bg-biru-tua text-krem font-medium px-6 py-2 text-sm cursor-pointer hover:bg-biru-hover duration-200"
+            >
+              Cari
+            </button>
+          </div>
+
+          <p id="modal-status" class="text-xs text-biru-tua hidden"></p>
+          <ul
+            id="loc-results"
+            class="flex flex-col gap-1 max-h-60 overflow-y-auto"
+          ></ul>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-krem pt-6 xl:pt-12 px-6 xl:px-16 flex flex-col">
+      <div
+        class="flex flex-col xl:flex-row items-start pb-6 justify-between border-b border-biru-tua/20"
+      >
+        <div class="flex flex-col items-start gap-2">
+          <div class="flex items-center gap-3">
+            <img src="/assets/images/suara-ramadhan.svg" class="w-10" alt="" />
+            <span class="text-biru-tua text-xl font-bold font-heading"
+              >Suara Ramadhan</span
+            >
+          </div>
+          <span class="text-biru-tua text-sm"
+            >Sebulan untuk kembali pelan-pelan pada waktu, <br />
+            Al-Qur'an, dan kebaikan.</span
           >
         </div>
-        <div class="flex flex-col items-center gap-3">
-          <img
-            class="w-10"
-            src="/assets/images/suara-ramadhan.svg"
-            alt=""
-          /><span>Lorem ipsum dolor sit amet.</span>
-        </div>
-        <div>
-          <div class="">
-            <ul class="flex items-center gap-3">
-              <li class="w-[90px]">Menu:</li>
-              <li>SUARA & WAKTU</li>
-              <li>SUARA KEBAIKAN</li>
-              <li>SUARA INSPIRASI</li>
-            </ul>
-          </div>
 
-          <div>
-            <ul class="flex items-center gap-3">
-              <li class="w-[90px]">Company:</li>
-              <li>Redaksi</li>
-              <li>Kontak</li>
-              <li>Tentang Kami</li>
-              <li>Pedoman Media Siber</li>
-              <li>Kebijakan Privasi</li>
-            </ul>
-          </div>
-
-          <div>
-            <ul class="flex items-center gap-3">
-              <li class="w-[90px]">Sosial Media:</li>
-              <li>Instagram</li>
-              <li>X</li>
-              <li>TikTok</li>
-            </ul>
-          </div>
+        <div class="flex flex-col gap-2 items-start mt-6">
+          <span class="text-xs text-biru-tua/60">Tentang Suara</span>
+          <ul class="flex flex-wrap items-center gap-y-2 gap-x-4 text-sm">
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                class="text-biru-tua hover:text-gold duration-200"
+                href="https://www.suara.com/pages/redaksi"
+                >Redaksi</a
+              >
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                class="text-biru-tua hover:text-gold duration-200"
+                href="https://www.suara.com/pages/kontak"
+                >Kontak</a
+              >
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                class="text-biru-tua hover:text-gold duration-200"
+                href="https://www.suara.com/pages/tentangkami"
+                >Tentang Kami</a
+              >
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                class="text-biru-tua hover:text-gold duration-200"
+                href="https://www.suara.com/pages/karir"
+                >Karir</a
+              >
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                class="text-biru-tua hover:text-gold duration-200"
+                href="https://www.suara.com/pages/pedomanmediasiber"
+                >Pedoman Media Siber</a
+              >
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                class="text-biru-tua hover:text-gold duration-200"
+                href="https://www.suara.com/pages/kebijakanprivasi"
+                >Kebijakan Privasi</a
+              >
+            </li>
+          </ul>
         </div>
       </div>
-    </footer> -->
+
+      <div class="flex items-center gap-3 justify-between py-6">
+        <div class="flex flex-col gap-2 items-start">
+          <span class="text-xs text-biru-tua/60">Ikuti kami</span>
+          <ul class="flex items-center gap-2">
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                href="https://www.instagram.com/suaradotcom"
+                class="flex items-center gap-3 rounded-full bg-biru-tua hover:bg-gold duration-200 text-sm h-9 w-9 justify-center"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  class="bi bi-instagram text-krem"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                href="https://x.com/suaradotcom"
+                class="flex items-center gap-3 rounded-full bg-biru-tua hover:bg-gold duration-200 text-sm h-9 w-9 justify-center"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  class="bi bi-twitter-x text-krem"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                href="https://www.tiktok.com/@suaradotcom"
+                class="flex items-center gap-3 rounded-full bg-biru-tua hover:bg-gold duration-200 text-sm h-9 w-9 justify-center"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  class="bi bi-tiktok text-krem"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"
+                  />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <span class="text-sm text-biru-tua/60 text-right"
+          >© 2026 suara.com - All Rights Reserved.</span
+        >
+      </div>
+    </footer>
+
     <script src="/js/data-inspirasi.js" defer></script>
     <script src="/js/data-news.js" defer></script>
     <script src="/js/nav.js" defer></script>
     <script type="module" src="/js/home.js"></script>
+    <script type="module" src="/js/floating-berbuka.js"></script>
   </body>
 </html>

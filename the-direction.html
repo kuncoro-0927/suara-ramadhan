@@ -110,7 +110,7 @@
 
               <a
                 href="/the-direction.html#surat-1"
-                class="bg-gold w-fit text-sm mt-4 mb-2 px-4 py-2 rounded-full text-krem hover:bg-[#d29b3b] duration-200"
+                class="bg-gold w-fit text-sm mt-4 mb-2 px-4 py-2 rounded-full text-krem hover:brightness-110 duration-200"
               >
                 Mulai membaca
               </a>
@@ -225,6 +225,7 @@
         </div>
       </div>
     </header>
+
     <main class="relative bg-krem/70 min-h-screen py-12">
       <!-- PATTERN -->
       <svg
@@ -355,7 +356,7 @@
                   type="button"
                   aria-haspopup="listbox"
                   aria-expanded="false"
-                  class="flex cursor-pointer items-center gap-1 rounded-full border bg-biru-tua px-4 py-2 text-sm text-krem hover:bg-biru-hover duration-200 cursor-pointer"
+                  class="flex cursor-pointer items-center gap-1 rounded-full border bg-biru-tua px-4 py-2 text-sm text-krem hover:bg-gold duration-200"
                 >
                   <span id="pick-surat-label">Al-Fatihah</span>
                   <svg
@@ -399,7 +400,7 @@
                   type="button"
                   aria-haspopup="listbox"
                   aria-expanded="false"
-                  class="flex cursor-pointer items-center gap-1 rounded-full border border-biru-tua px-4 py-2 text-sm text-biru-tua disabled:cursor-default hover:border-gold hover:text-gold duration-200"
+                  class="flex cursor-pointer items-center gap-1 rounded-full border border-biru-tua/30 px-4 py-2 text-sm text-biru-tua disabled:cursor-default hover:border-biru-tua duration-200"
                 >
                   <span id="pick-ayat-label">Ayat 1-7</span>
                   <svg
@@ -499,11 +500,11 @@
           >
             <a
               id="range-prev"
-              class="hidden rounded-full border border-biru-tua/30 px-5 py-2 text-biru-tua transition hover:bg-biru-tua hover:text-krem"
+              class="hidden rounded-full border border-biru-tua/30 px-5 py-2 text-biru-tua transition hover:bg-biru-tua hover:text-krem duration-200"
             ></a>
             <a
               id="range-next"
-              class="ml-auto hidden rounded-full border border-biru-tua/30 px-5 py-2 text-biru-tua transition hover:bg-biru-tua hover:text-krem"
+              class="ml-auto hidden rounded-full border border-biru-tua/30 px-5 py-2 text-biru-tua transition hover:bg-biru-tua hover:text-krem duration-200"
             ></a>
           </nav>
 
@@ -522,7 +523,7 @@
 
                   <!-- Tombol play yang melebar menjadi audio player -->
                   <div
-                    class="flex h-7 w-7 shrink-0 items-center overflow-hidden rounded-full bg-biru-tua text-krem transition-all duration-300 group-data-[active=true]/ayat:w-56 group-data-[active=true]/ayat:px-2"
+                    class="flex h-7 w-7 shrink-0 items-center overflow-hidden rounded-full bg-biru-tua  text-krem transition-all duration-300 group-data-[active=true]/ayat:w-56 group-data-[active=true]/ayat:px-2"
                   >
                     <button
                       type="button"
@@ -613,6 +614,8 @@
         </div>
       </section>
     </main>
+
+    <footer></footer>
     <script src="/js/nav.js" defer></script>
     <script type="module" src="/js/quran-list.js"></script>
     <script type="module" src="/js/quran.js"></script>

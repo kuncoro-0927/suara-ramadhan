@@ -234,7 +234,7 @@
           <button
             type="button"
             id="btn-gps"
-            class="rounded-full w-fit items-center flex gap-2 border border-biru-tua text-biru-tua hover:bg-biru-tua hover:text-krem  transition px-4 py-2  text-sm  cursor-pointer"
+            class="rounded-full w-fit items-center flex gap-2 border border-biru-tua text-biru-tua hover:bg-biru-tua hover:text-krem transition px-4 py-2 text-sm cursor-pointer"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -265,7 +265,7 @@
             <button
               type="button"
               id="btn-search"
-              class="rounded-full bg-biru-tua text-krem font-medium px-6 py-2 text-sm cursor-pointer hover:bg-biru-hover duration-200"
+              class="rounded-full bg-biru-tua text-krem hover:bg-gold font-medium px-6 py-2 text-sm cursor-pointer  duration-200"
             >
               Cari
             </button>
@@ -280,122 +280,125 @@
       </div>
     </header>
 
-    <section class="relative bg-krem/70 min-h-screen">
-      <!-- PATTERN -->
-      <svg
-        class="pointer-events-none absolute inset-0 z-0 h-full w-full text-biru-tua"
-        style="
-          opacity: 0.07;
-          -webkit-mask-image: linear-gradient(
-            135deg,
-            black 0%,
-            transparent 70%
-          );
-          mask-image: linear-gradient(135deg, black 0%, transparent 70%);
-        "
-        aria-hidden="true"
-      >
-        <defs>
-          <pattern
-            id="islamicPatternNews"
-            width="60"
-            height="60"
-            patternUnits="userSpaceOnUse"
-          >
-            <g fill="none" stroke="currentColor" stroke-width="1">
-              <rect x="14" y="14" width="32" height="32" />
-              <rect
-                x="14"
-                y="14"
-                width="32"
-                height="32"
-                transform="rotate(45 30 30)"
-              />
-              <circle cx="0" cy="0" r="8" />
-              <circle cx="60" cy="0" r="8" />
-              <circle cx="0" cy="60" r="8" />
-              <circle cx="60" cy="60" r="8" />
-            </g>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#islamicPatternNews)" />
-      </svg>
+    <main>
+      <section class="relative bg-krem/70 min-h-screen">
+        <!-- PATTERN -->
+        <svg
+          class="pointer-events-none absolute inset-0 z-0 h-full w-full text-biru-tua"
+          style="
+            opacity: 0.07;
+            -webkit-mask-image: linear-gradient(
+              135deg,
+              black 0%,
+              transparent 70%
+            );
+            mask-image: linear-gradient(135deg, black 0%, transparent 70%);
+          "
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern
+              id="islamicPatternNews"
+              width="60"
+              height="60"
+              patternUnits="userSpaceOnUse"
+            >
+              <g fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="14" y="14" width="32" height="32" />
+                <rect
+                  x="14"
+                  y="14"
+                  width="32"
+                  height="32"
+                  transform="rotate(45 30 30)"
+                />
+                <circle cx="0" cy="0" r="8" />
+                <circle cx="60" cy="0" r="8" />
+                <circle cx="0" cy="60" r="8" />
+                <circle cx="60" cy="60" r="8" />
+              </g>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#islamicPatternNews)" />
+        </svg>
 
-      <!-- KONTEN SECTION -->
-      <div
-        class="relative z-10 flex flex-col mx-auto justify-center items-center px-16 py-24"
-      >
-        <div class="max-w-3xl w-full text-biru-tua">
-          <div class="flex items-end justify-between gap-4 mb-3">
-            <div class="flex flex-col items-start">
-              <h2
-                class="text-biru-tua mb-2 text-2xl font-semibold [text-shadow:0_2px_6px_rgba(0,0,0,0.15)]"
-              >
-                Jadwal Imsakiyah
-                <span data-imsakiyah-location></span>,
-                <br />
-                Ramadhan 1448 H / 2027
-              </h2>
+        <!-- KONTEN SECTION -->
+        <div
+          class="relative z-10 flex flex-col mx-auto justify-center items-center px-16 py-24"
+        >
+          <div class="max-w-3xl w-full text-biru-tua">
+            <div class="flex items-end justify-between gap-4 mb-3">
+              <div class="flex flex-col items-start">
+                <h2
+                  class="text-biru-tua mb-2 text-2xl font-semibold [text-shadow:0_2px_6px_rgba(0,0,0,0.15)]"
+                >
+                  Jadwal Imsakiyah
+                  <span data-imsakiyah-location></span>,
+                  <br />
+                  Ramadhan 1448 H / 2027
+                </h2>
 
-              <div class="flex items-center gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#6c6c6c"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                <div class="flex items-center gap-2">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#6c6c6c"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                    />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span
+                    data-imsakiyah-location
+                    class="text-xs font-medium uppercase text-[#6c6c6c]"
+                  >
+                  </span>
+                </div>
+              </div>
+
+              <div>
+                <button
+                  type="button"
+                  id="btn-pdf"
+                  class="text-sm text-biru-tua hover:text-gold duration-200 cursor-pointer underline underline-offset-1"
                 >
-                  <path
-                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-                  />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                <span
-                  data-imsakiyah-location
-                  class="text-xs font-medium uppercase text-[#6c6c6c]"
-                >
-                </span>
+                  Unduh PDF
+                </button>
               </div>
             </div>
 
-            <div>
-              <button
-                type="button"
-                id="btn-pdf"
-                class="text-sm text-biru-tua underline underline-offset-1"
-              >
-                Unduh PDF
-              </button>
+            <div
+              class="overflow-x-auto mt-8 rounded-2xl bg-white/20 shadow-xs border border-biru-tua/20 backdrop-blur-md"
+            >
+              <table class="w-full text-xs text-center">
+                <thead class=" ">
+                  <tr>
+                    <th class="py-2 px-2">Ke-</th>
+                    <th class="py-2 px-2 text-left">Tanggal</th>
+                    <th class="py-2 px-2">Imsak</th>
+                    <th class="py-2 px-2">Subuh</th>
+                    <th class="py-2 px-2">Dzuhur</th>
+                    <th class="py-2 px-2">Ashar</th>
+                    <th class="py-2 px-2">Maghrib</th>
+                    <th class="py-2 px-2">Isya</th>
+                  </tr>
+                </thead>
+                <tbody id="imsakiyah-body"></tbody>
+              </table>
             </div>
           </div>
-
-          <div
-            class="overflow-x-auto mt-8 rounded-2xl bg-white/20 shadow-xs border border-biru-tua/20 backdrop-blur-md"
-          >
-            <table class="w-full text-xs text-center">
-              <thead class=" ">
-                <tr>
-                  <th class="py-2 px-2">Ke-</th>
-                  <th class="py-2 px-2 text-left">Tanggal</th>
-                  <th class="py-2 px-2">Imsak</th>
-                  <th class="py-2 px-2">Subuh</th>
-                  <th class="py-2 px-2">Dzuhur</th>
-                  <th class="py-2 px-2">Ashar</th>
-                  <th class="py-2 px-2">Maghrib</th>
-                  <th class="py-2 px-2">Isya</th>
-                </tr>
-              </thead>
-              <tbody id="imsakiyah-body"></tbody>
-            </table>
-          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
+    <footer></footer>
     <script type="module" src="/js/imsakiyah.js"></script>
     <script type="module" src="/js/hero-jadwal.js"></script>
     <script src="/js/nav.js" defer></script>
