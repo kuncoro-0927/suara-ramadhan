@@ -1,13 +1,16 @@
+const navOuter = document.getElementById("navOuter");
 const navInner = document.getElementById("navInner");
+const navBg = document.getElementById("navBg");
 const links = document.querySelectorAll(".nav-link");
 const sections = [...links].map((l) =>
   document.getElementById(l.dataset.target),
 );
 const STATE_CLASSES = ["text-gold", "text-krem", "text-biru-tua"];
 
-function setColor(link, ...classes) {
+function setColor(link, cls) {
+  if (link.classList.contains(cls)) return; // tidak ada perubahan: lewati
   link.classList.remove(...STATE_CLASSES);
-  link.classList.add(...classes);
+  link.classList.add(cls);
 }
 
 const getActiveIndex = () => {
@@ -19,35 +22,49 @@ const getActiveIndex = () => {
   });
   return active;
 };
-const onScroll = () => {
-  const scrolled = window.scrollY > 10;
 
-  // pill utama
-  navInner.classList.toggle("bg-krem", scrolled);
-  navInner.classList.toggle("bg-transparent", !scrolled);
-  navInner.classList.toggle("border-white/40", scrolled);
-  navInner.classList.toggle("border-transparent", !scrolled);
-  navInner.classList.toggle("backdrop-blur-2xl", scrolled);
-  navInner.classList.toggle("shadow-md", scrolled);
-  navInner.classList.toggle("max-w-[680px]", scrolled);
-  navInner.classList.toggle("max-w-full", !scrolled);
-  navInner.classList.toggle("px-6", scrolled);
-  navInner.classList.toggle("px-12", !scrolled);
+let isScrolled = null; // null = belum diatur
 
-  // warna teks di luar menu (logo)
-  navInner.classList.toggle("text-biru-tua", scrolled);
-  navInner.classList.toggle("text-krem", !scrolled);
-
-  // warna menu
-  const activeIdx = scrolled ? getActiveIndex() : -1;
+function updateLinks() {
+  const activeIdx = isScrolled ? getActiveIndex() : -1;
   links.forEach((link, i) => {
-    if (!scrolled) setColor(link, "text-krem");
-    else if (i === activeIdx) setColor(link, "text-gold");
-    else setColor(link, "text-biru-tua");
+    if (!isScrolled) setColor(link, "text-krem");
+    else setColor(link, i === activeIdx ? "text-gold" : "text-biru-tua");
   });
+}
+
+// hanya dijalankan saat keadaan benar-benar berpindah
+function applyScrolled(on) {
+  navOuter.classList.toggle("px-6", on);
+  navOuter.classList.toggle("px-0", !on);
+
+  navBg.classList.toggle("opacity-100", on);
+  navBg.classList.toggle("opacity-0", !on);
+
+  navInner.classList.toggle("max-w-[680px]", on);
+  navInner.classList.toggle("max-w-full", !on);
+  navInner.classList.toggle("md:px-6", on);
+  navInner.classList.toggle("md:px-12", !on);
+
+  // warna teks di luar menu (logo, hamburger)
+  navInner.classList.toggle("text-biru-tua", on);
+  navInner.classList.toggle("text-krem", !on);
+}
+
+const onScroll = () => {
+  const y = window.scrollY;
+  // histeresis: aktif setelah 24px, baru kembali setelah turun di bawah 4px,
+  // supaya gulir kecil di sekitar batas tidak memicu animasi bolak-balik
+  const next = isScrolled ? y > 4 : y > 24;
+
+  if (next !== isScrolled) {
+    isScrolled = next;
+    applyScrolled(next);
+  }
+  updateLinks(); // section aktif bisa berganti saat menggulir
 };
 
-// klik menu -> scroll halus ke section
+// klik menu desktop -> scroll halus ke section
 links.forEach((link) => {
   link.addEventListener("click", () => {
     document
@@ -59,3 +76,54 @@ links.forEach((link) => {
 window.addEventListener("scroll", onScroll, { passive: true });
 window.addEventListener("resize", onScroll);
 onScroll();
+
+/* ================= DRAWER (MOBILE) ================= */
+const drawer = document.getElementById("drawer");
+const burger = document.getElementById("navBurger");
+const drawerClose = document.getElementById("drawerClose");
+const drawerOverlay = document.getElementById("drawerOverlay");
+const drawerLinks = document.querySelectorAll(".drawer-link");
+
+function updateDrawerActive() {
+  const idx = getActiveIndex();
+  drawerLinks.forEach((l, i) =>
+    l.setAttribute("data-active", String(i === idx)),
+  );
+}
+
+function setDrawer(open) {
+  drawer.dataset.open = String(open);
+  burger.setAttribute("aria-expanded", String(open));
+  burger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+  document.body.style.overflow = open ? "hidden" : ""; // kunci scroll halaman
+
+  if (open) {
+    updateDrawerActive();
+    drawerClose.focus({ preventScroll: true });
+  } else {
+    burger.focus({ preventScroll: true });
+  }
+}
+
+burger.addEventListener("click", () => setDrawer(true));
+drawerClose.addEventListener("click", () => setDrawer(false));
+drawerOverlay.addEventListener("click", () => setDrawer(false));
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && drawer.dataset.open === "true") setDrawer(false);
+});
+
+// klik menu -> tutup drawer lalu scroll halus
+drawerLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    setDrawer(false);
+    document
+      .getElementById(link.dataset.target)
+      ?.scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+// layar melebar ke desktop saat drawer terbuka: tutup supaya scroll tidak terkunci
+window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+  if (e.matches && drawer.dataset.open === "true") setDrawer(false);
+});

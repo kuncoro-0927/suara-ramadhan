@@ -24,6 +24,9 @@ const tabsEl = document.getElementById("tabs");
 const track = document.getElementById("track");
 const btnPrev = document.getElementById("btn-prev");
 const btnNext = document.getElementById("btn-next");
+
+const btnPrevMobile = document.getElementById("btn-prevMobile");
+const btnNextMobile = document.getElementById("btn-nextMobile");
 const counter = document.getElementById("counter");
 let current = "takis";
 
@@ -60,6 +63,9 @@ function updateNav() {
   btnPrev.disabled = track.scrollLeft <= 4;
   btnNext.disabled = track.scrollLeft >= max - 4;
 
+  btnPrevMobile.disabled = track.scrollLeft <= 4;
+  btnNextMobile.disabled = track.scrollLeft >= max - 4;
+
   const total = contents[current].length;
   const step = (track.children[0]?.offsetWidth || 288) + 20;
   const idx = Math.min(total, Math.round(track.scrollLeft / step) + 1);
@@ -69,6 +75,9 @@ function updateNav() {
 const step = () => (track.children[0]?.offsetWidth || 288) + 20;
 btnPrev.addEventListener("click", () => track.scrollBy({ left: -step() }));
 btnNext.addEventListener("click", () => track.scrollBy({ left: step() }));
+
+btnPrevMobile.addEventListener("click", () => track.scrollBy({ left: -step() }));
+btnNextMobile.addEventListener("click", () => track.scrollBy({ left: step() }));
 track.addEventListener("scroll", updateNav, { passive: true });
 window.addEventListener("resize", updateNav);
 
