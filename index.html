@@ -618,7 +618,7 @@
           <div class="flex items-end justify-between gap-6">
             <div class="flex flex-col items-start text-start">
               <h2
-                class="text-biru-tua w-full mb-1 text-3xl lg:text-4xl xl:text-4xl font-semibold [text-shadow:0_2px_6px_rgba(0,0,0,0.15)]"
+                class="text-biru-tua w-full mb-1 text-2xl lg:text-4xl xl:text-4xl font-semibold [text-shadow:0_2px_6px_rgba(0,0,0,0.15)]"
               >
                 Baca Juga di Bulan Penuh Berkah
               </h2>
@@ -628,11 +628,11 @@
             </div>
 
             <!-- Kontrol -->
-            <div id="newsControls" class="flex items-center gap-3">
+            <div id="newsControls" class="md:flex hidden items-center gap-3">
               <button
                 id="newsPrev"
                 aria-label="Berita sebelumnya"
-                class="grid size-8 place-items-center rounded-full border border-biru-tua/60 text-biru-tua transition hover:bg-biru-tua hover:text-white duration-200 cursor-pointer disabled:pointer-events-none disabled:opacity-30"
+                class="md:grid hidden size-8 place-items-center rounded-full border border-biru-tua/60 text-biru-tua transition hover:bg-biru-tua hover:text-white duration-200 cursor-pointer disabled:pointer-events-none disabled:opacity-30"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -651,7 +651,7 @@
               <button
                 id="newsNext"
                 aria-label="Berita berikutnya"
-                class="grid size-8 place-items-center rounded-full border border-biru-tua/60 text-biru-tua transition hover:bg-biru-tua hover:text-white cursor-pointer duration-200 disabled:pointer-events-none disabled:opacity-30"
+                class="md:grid hidden size-8 place-items-center rounded-full border border-biru-tua/60 text-biru-tua transition hover:bg-biru-tua hover:text-white cursor-pointer duration-200 disabled:pointer-events-none disabled:opacity-30"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -675,6 +675,51 @@
             id="newsTrack"
             class="mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           ></div>
+
+          <!-- Kontrol -->
+          <div
+            id="newsControlsMobile"
+            class="flex md:hidden items-center gap-3 mt-2"
+          >
+            <button
+              id="newsPrevMobile"
+              aria-label="Berita sebelumnya"
+              class="grid size-8 place-items-center rounded-full border border-biru-tua/60 text-biru-tua transition hover:bg-biru-tua hover:text-white duration-200 cursor-pointer disabled:pointer-events-none disabled:opacity-30"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              id="newsNextMobile"
+              aria-label="Berita berikutnya"
+              class="grid size-8 place-items-center rounded-full border border-biru-tua/60 text-biru-tua transition hover:bg-biru-tua hover:text-white cursor-pointer duration-200 disabled:pointer-events-none disabled:opacity-30"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
 
           <!-- Desain kartu berita -->
           <template id="newsCardTpl">
@@ -1047,7 +1092,7 @@
               class="group/card relative h-[300px] w-full min-w-0 overflow-hidden rounded-2xl border border-transparent shadow-xl hover:border-gold motion-reduce:transition-none xl:h-[350px] lg:w-auto lg:grow lg:basis-0 lg:transition-[flex-basis,flex-grow] lg:duration-700 lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:data-[active=true]:grow-0 lg:data-[active=true]:basis-[300px] xl:data-[active=true]:basis-[400px]"
             >
               <img
-                src="./assets/images/the-direction.webp"
+                src="./assets/images/berbuka-bercanda.webp"
                 alt="Jadwal salat dan berbuka puasa"
                 class="absolute inset-0 h-full w-full object-cover lg:inset-y-0 lg:left-1/2 lg:right-auto lg:w-[350px] xl:w-[400px] lg:max-w-none lg:-translate-x-1/2"
               />
@@ -1110,7 +1155,7 @@
               class="group/card relative h-[300px] w-full min-w-0 overflow-hidden rounded-2xl border border-transparent shadow-xl hover:border-gold motion-reduce:transition-none xl:h-[350px] lg:w-auto lg:grow lg:basis-0 lg:transition-[flex-basis,flex-grow] lg:duration-700 lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:data-[active=true]:grow-0 lg:data-[active=true]:basis-[300px] xl:data-[active=true]:basis-[400px]"
             >
               <img
-                src="./assets/images/the-direction.webp"
+                src="./assets/images/tgif.webp"
                 alt="Jadwal salat dan berbuka puasa"
                 class="absolute inset-0 h-full w-full object-cover lg:inset-y-0 lg:left-1/2 lg:right-auto lg:w-[350px] xl:w-[400px] lg:max-w-none lg:-translate-x-1/2"
               />
@@ -1173,7 +1218,7 @@
               class="group/card relative h-[300px] w-full min-w-0 overflow-hidden rounded-2xl border border-transparent shadow-xl hover:border-gold motion-reduce:transition-none xl:h-[350px] lg:w-auto lg:grow lg:basis-0 lg:transition-[flex-basis,flex-grow] lg:duration-700 lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:data-[active=true]:grow-0 lg:data-[active=true]:basis-[300px] xl:data-[active=true]:basis-[400px]"
             >
               <img
-                src="./assets/images/the-direction.webp"
+                src="./assets/images/mudik.webp"
                 alt="Jadwal salat dan berbuka puasa"
                 class="absolute inset-0 h-full w-full object-cover lg:inset-y-0 lg:left-1/2 lg:right-auto lg:w-[350px] xl:w-[400px] lg:max-w-none lg:-translate-x-1/2"
               />
@@ -1236,7 +1281,7 @@
               class="group/card relative h-[300px] w-full min-w-0 overflow-hidden rounded-2xl border border-transparent shadow-xl hover:border-gold motion-reduce:transition-none xl:h-[350px] lg:w-auto lg:grow lg:basis-0 lg:transition-[flex-basis,flex-grow] lg:duration-700 lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:data-[active=true]:grow-0 lg:data-[active=true]:basis-[300px] xl:data-[active=true]:basis-[400px]"
             >
               <img
-                src="./assets/images/the-direction.webp"
+                src="./assets/images/communitimes.webp"
                 alt="Jadwal salat dan berbuka puasa"
                 class="absolute inset-0 h-full w-full object-cover lg:inset-y-0 lg:left-1/2 lg:right-auto lg:w-[350px] xl:w-[400px] lg:max-w-none lg:-translate-x-1/2"
               />

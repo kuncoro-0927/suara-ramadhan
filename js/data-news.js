@@ -58,6 +58,10 @@ const newstrack = document.getElementById("newsTrack");
 const prev = document.getElementById("newsPrev");
 const next = document.getElementById("newsNext");
 const controls = document.getElementById("newsControls");
+
+const prevMobile = document.getElementById("newsPrevMobile");
+const nextMobile = document.getElementById("newsNextMobile");
+const controlsMobile = document.getElementById("newsControlsMobile");
 const newstpl = document.getElementById("newsCardTpl");
 
 // Render kartu dari template
@@ -84,10 +88,14 @@ function update() {
 
   // Semua berita muat di layar, sembunyikan tombol
   controls.classList.toggle("hidden", max <= 1);
+  controlsMobile.classList.toggle("hidden", max <= 1);
   if (max <= 1) return;
 
   prev.disabled = newstrack.scrollLeft <= 1;
   next.disabled = newstrack.scrollLeft >= max - 1;
+
+  prevMobile.disabled = newstrack.scrollLeft <= 1;
+  nextMobile.disabled = newstrack.scrollLeft >= max - 1;
 }
 
 // Geser satu kartu per klik
@@ -95,6 +103,9 @@ const newsstep = () =>
   newstrack.firstElementChild.getBoundingClientRect().width + 24;
 prev.addEventListener("click", () => newstrack.scrollBy({ left: -newsstep() }));
 next.addEventListener("click", () => newstrack.scrollBy({ left: newsstep() }));
+
+prevMobile.addEventListener("click", () => newstrack.scrollBy({ left: -newsstep() }));
+nextMobile.addEventListener("click", () => newstrack.scrollBy({ left: newsstep() }));
 
 newstrack.addEventListener("scroll", update, { passive: true });
 window.addEventListener("resize", update);
