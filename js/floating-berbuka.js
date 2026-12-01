@@ -15,7 +15,7 @@ function init() {
   let plan = null; // { loc, tz, events: [{ name, time }] }
   let ready = false; // jadwal sudah termuat
   let heroInView = !!document.querySelector("[data-bk-watch]"); // awal: anggap hero terlihat, supaya tidak berkedip
-
+  let footerInView = false;
   const clean = (s) => String(s).split(" ")[0];
 
   // "Sembunyikan" berlaku selama tab ini terbuka; tab baru memunculkannya lagi
@@ -33,9 +33,9 @@ function init() {
     panel.hidden = !open;
     toggle.setAttribute("aria-expanded", String(open));
   }
-  // tampil bila jadwal siap, hero tidak sedang terlihat, dan tidak disembunyikan
+  // tampil bila jadwal siap, hero tidak terlihat, footer tidak menutupi, dan tidak disembunyikan
   function applyVisible() {
-    const show = ready && !heroInView && !hidden;
+    const show = ready && !heroInView && !footerInView && !hidden;
     fab.hidden = !show;
     if (!show) setPanel(false);
   }
@@ -135,6 +135,18 @@ function init() {
       // hero dianggap "sudah pergi" saat tersisa ±120px di atas layar
       { rootMargin: "-120px 0px 0px 0px" },
     ).observe(watch);
+  }
+
+  const footer = document.querySelector("[data-bk-footer]");
+  if (footer) {
+    new IntersectionObserver(
+      ([entry]) => {
+        footerInView = entry.isIntersecting;
+        applyVisible();
+      },
+
+      { rootMargin: "0px 0px -72px 0px" },
+    ).observe(footer);
   }
 
   onLocationChange(load);

@@ -17,7 +17,7 @@
     />
   </head>
   <body>
-    <header class="relative z-30 bg-biru-tua xl:h-[380px]">
+    <header class="relative z-30 bg-biru-tua lg:h-[380px]">
       <!-- PATTERN -->
       <svg
         class="pointer-events-none absolute inset-0 z-0 h-full w-full text-gold"
@@ -57,14 +57,13 @@
         </defs>
         <rect width="100%" height="100%" fill="url(#islamicPatternSuara)" />
       </svg>
-
       <nav
         id="navOuter"
-        class="fixed top-0 inset-x-0 z-40 flex justify-center px-0 md:px-4 pt-5 pointer-events-none transition-[padding] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
+        class="fixed top-0 inset-x-0 z-40 flex justify-center px-0 md:px-0 lg:px-6 pt-5 pointer-events-none transition-[padding] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
       >
         <div
           id="navInner"
-          class="relative pointer-events-auto flex w-full max-w-full items-center justify-between px-6 md:px-12 py-3 xl:py-1.5 rounded-full font-medium text-krem transition-[max-width,padding,color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
+          class="relative pointer-events-auto flex w-full max-w-full items-center justify-between px-6 sm:px-16 py-3 md:py-1.5 rounded-full font-medium text-krem transition-[max-width,padding,color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
         >
           <!-- LAPISAN LATAR: hanya opacity yang beranimasi -->
           <span
@@ -73,7 +72,7 @@
             class="pointer-events-none absolute inset-0 -z-10 rounded-full border-y border-white/40 bg-krem opacity-0 shadow-md backdrop-blur-2xl transition-opacity duration-500 ease-out motion-reduce:transition-none"
           ></span>
 
-          <div><span>Logo</span></div>
+          <div><a href="/">Logo</a></div>
 
           <ul
             class="hidden md:flex text-base items-center justify-between gap-2 whitespace-nowrap"
@@ -147,7 +146,7 @@
           role="dialog"
           aria-modal="true"
           aria-label="Menu navigasi"
-          class="absolute right-0 top-0 flex h-full w-[80%] max-w-xs flex-col bg-biru-tua px-5 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-krem shadow-2xl invisible [transform:translateX(100%)] transition-[transform,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none group-data-[open=true]:visible group-data-[open=true]:[transform:translateX(0)]"
+          class="absolute right-0 top-0 flex h-full w-[80%] max-w-xs flex-col bg-biru-tua px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-krem shadow-2xl invisible [transform:translateX(100%)] transition-[transform,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none group-data-[open=true]:visible group-data-[open=true]:[transform:translateX(0)]"
         >
           <!-- PATTERN -->
           <svg
@@ -221,7 +220,8 @@
           </div>
 
           <nav class="mt-8 flex flex-col gap-1" aria-label="Menu utama">
-            <button
+            <a
+              href="index.html#suara-waktu"
               type="button"
               data-target="suara-waktu"
               class="drawer-link flex w-full items-center gap-3 rounded-xl py-3 text-left text-base transition hover:bg-biru-tua/5 data-[active=true]:bg-biru-tua data-[active=true]:text-krem cursor-pointer"
@@ -242,10 +242,10 @@
                 <path d="M18 8L22 12L18 16" />
                 <path d="M2 12H22" />
               </svg>
-            </button>
+            </a>
 
-            <button
-              type="button"
+            <a
+              href="index.html#suara-kebaikan"
               data-target="suara-kebaikan"
               class="drawer-link flex w-full items-center gap-3 rounded-xl py-3 text-left text-base transition hover:bg-biru-tua/5 data-[active=true]:bg-biru-tua data-[active=true]:text-krem cursor-pointer"
             >
@@ -265,10 +265,10 @@
                 <path d="M18 8L22 12L18 16" />
                 <path d="M2 12H22" />
               </svg>
-            </button>
+            </a>
 
-            <button
-              type="button"
+            <a
+              href="index.html#suara-inspirasi"
               data-target="suara-inspirasi"
               class="drawer-link flex w-full items-center gap-3 rounded-xl py-3 text-left text-base transition hover:bg-biru-tua/5 data-[active=true]:bg-biru-tua data-[active=true]:text-krem cursor-pointer"
             >
@@ -288,7 +288,7 @@
                 <path d="M18 8L22 12L18 16" />
                 <path d="M2 12H22" />
               </svg>
-            </button>
+            </a>
           </nav>
 
           <div
@@ -301,13 +301,15 @@
       </div>
 
       <div
-        class="relative z-10 mx-auto px-6 pt-28 pb-12 xl:px-16 xl:pt-28 xl:pb-16"
+        class="relative z-10 mx-auto px-6 sm:px-16 md:px-32 lg:px-16 pt-28 pb-12 xl:px-16 xl:pt-28 xl:pb-16"
       >
-        <div class="flex flex-col gap-6 xl:flex-row items-end justify-between">
+        <div
+          class="flex flex-col gap-6 lg:flex-row items-start lg:items-end justify-between"
+        >
           <div>
             <div class="flex flex-col">
               <h1
-                class="font-semibold text-4xl xl:text-6xl mt-2 text-krem [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
+                class="font-semibold text-4xl lg:text-5xl mt-2 text-krem [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
               >
                 The Direction
               </h1>
@@ -481,29 +483,32 @@
 
       <section
         id="view-list"
-        class="mx-auto max-w-5xl justify-start items-start px-6 xl:px-16 py-12 xl:py-24"
+        class="border mx-auto flex flex-col justify-center items-center px-6 sm:px-16 md:px-32 lg:px-16 xl:px-16 py-12 xl:py-24"
       >
         <!-- KONTEN SECTION -->
-        <div class="relative z-10 flex flex-col">
+        <div class="relative z-10 max-w-5xl w-full flex flex-col">
           <div class="flex flex-col items-start">
             <h2
-              class="text-biru-tua mb-1 text-2xl font-semibold [text-shadow:0_2px_6px_rgba(0,0,0,0.15)]"
+              class="text-biru-tua mb-1 text-2xl lg:text-3xl lg:max-w-2xl font-semibold [text-shadow:0_2px_6px_rgba(0,0,0,0.15)]"
             >
-              Lorem ipsum dolor sit.
+              Mulai dari Satu Ayat
             </h2>
             <span class="text-sm max-w-md text-biru-tua">
-              Ruang untuk berhenti sejenak, merenung, dan memahami diri lebih
-              dalam.
+              Temukan surah yang kamu cari, lengkap dengan arti dan jumlah
+              ayatnya
             </span>
           </div>
 
           <div class="mt-6">
-            <div id="surah-list" class="grid gap-4 sm:grid-cols-4"></div>
+            <div
+              id="surah-list"
+              class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+            ></div>
             <p id="surah-status" class="text-sm text-biru-tua/60 mt-3"></p>
 
             <template id="surah-item">
               <a
-                class="relative overflow-hidden border flex justify-center rounded-xl shadow-xs backdrop-blur-2xl items-stretch gap-4 border-black/10 px-3 p-2 text-biru-tua duration-200 hover:bg-biru-tua group hover:text-krem transition"
+                class="relative overflow-hidden border flex justify-center rounded-xl backdrop-blur-2xl items-stretch gap-4 border-black/10 px-3 p-2 text-biru-tua duration-200 hover:bg-biru-tua group hover:text-krem transition"
               >
                 <div
                   class="surah-pattern pointer-events-none absolute inset-0 z-0"
@@ -545,11 +550,11 @@
 
       <section
         id="view-detail"
-        class="hidden relative text-biru-tua mx-auto max-w-5xl justify-start items-start px-6 xl:px-16 py-12 xl:py-24"
+        class="hidden relative text-biru-tua mx-auto flex flex-col justify-center items-center px-6 sm:px-16 md:px-32 lg:px-16 xl:px-16 py-12 xl:py-24"
       >
         <!-- KONTEN SECTION -->
-        <div class="relative z-10 max-w-5xl flex flex-col">
-          <div class="flex items-center justify-center gap-2 mb-4 sm:mb-0">
+        <div class="relative z-10 max-w-5xl w-full flex flex-col">
+          <div class="flex items-center justify-center gap-2 mb-4">
             <!-- pilih surat -->
             <div class="relative" data-dd>
               <button
@@ -632,7 +637,6 @@
             </div>
           </div>
 
-          
           <div class="flex items-center w-full mx-auto justify-between mb-4">
             <a
               href="#"
@@ -822,9 +826,285 @@
           </template>
         </div>
       </section>
+
+      <!-- FLOATING BUTTON -->
+      <div
+        id="bk-fab"
+        hidden
+        class="fixed bottom-4 right-4 z-49 pb-[env(safe-area-inset-bottom)]"
+      >
+        <!-- KARTU (terbuka saat tombol diklik) -->
+        <div
+          id="bk-panel"
+          hidden
+          class="absolute bottom-full right-0 mb-3 w-64 rounded-2xl border border-white/15 bg-krem p-4 text-sm text-biru-tua shadow-xl"
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-medium">Waktu berikutnya</span>
+            <button
+              type="button"
+              id="bk-close"
+              aria-label="Tutup"
+              class="text-biru-tua/60 transition hover:text-biru-tua cursor-pointer"
+            >
+              <!-- lucide: x -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="mt-3 flex flex-col text-sm gap-1">
+            <div class="flex items-center justify-between">
+              <span class="text-biru-tua/60">Imsak</span>
+              <span id="bk-imsak">--.--</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-biru-tua/60">Maghrib</span>
+              <span id="bk-maghrib">--.--</span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-biru-tua/60">Lokasi</span>
+              <span id="bk-loc" class="truncate text-right">—</span>
+            </div>
+          </div>
+
+          <a
+            href="imsakiyah.html"
+            class="mt-3 block text-xs text-gold underline transition hover:brightness-125"
+            >Lihat jadwal imsakiyah</a
+          >
+          <button
+            type="button"
+            id="bk-hide"
+            class="mt-3 text-xs text-biru-tua/60 underline transition hover:text-biru-tua cursor-pointer"
+          >
+            Sembunyikan
+          </button>
+        </div>
+
+        <!-- TOMBOL -->
+        <button
+          type="button"
+          id="bk-toggle"
+          aria-expanded="false"
+          aria-label="Hitung mundur menuju waktu berikutnya"
+          class="flex items-center gap-3 rounded-full bg-krem backdrop-blur-3xl px-6 py-2 text-gold shadow-xl transition hover:bg-[#f1e9d0] cursor-pointer"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="shrink-0 text-gold"
+          >
+            <path d="M12 10V2" />
+            <path d="m4.93 10.93 1.41 1.41" />
+            <path d="M2 18h2" />
+            <path d="M20 18h2" />
+            <path d="m19.07 10.93-1.41 1.41" />
+            <path d="M22 22H2" />
+            <path d="m16 6-4 4-4-4" />
+            <path d="M16 18a4 4 0 0 0-8 0" />
+          </svg>
+
+          <span class="flex flex-col items-start gap-0.5 text-left">
+            <span
+              id="bk-time"
+              class="text-lg font-medium leading-tight tabular-nums"
+              >--:--:--</span
+            >
+
+            <span
+              id="bk-label"
+              class="text-xs leading-tight text-biru-tua font-medium"
+            ></span>
+          </span>
+        </button>
+      </div>
     </main>
 
-    <footer></footer>
+    <footer
+      data-bk-footer
+      class="bg-krem/70 pt-6 xl:pt-12 px-6 sm:px-16 md:px-32 lg:px-16 xl:px-16 flex flex-col"
+    >
+      <div
+        class="flex flex-col xl:flex-row items-start pb-6 justify-between border-b border-biru-tua/20"
+      >
+        <div class="flex flex-col items-start gap-2">
+          <div class="flex items-center gap-3">
+            <img src="/assets/images/suara-ramadhan.svg" class="w-10" alt="" />
+            <span class="text-biru-tua text-xl font-bold font-heading"
+              >Suara Ramadhan</span
+            >
+          </div>
+          <span class="text-biru-tua/60 text-sm"
+            >Sebulan untuk kembali pelan-pelan pada waktu, <br />
+            Al-Qur'an, dan kebaikan.</span
+          >
+        </div>
+
+        <div class="flex flex-col gap-2 items-start mt-6">
+          <span class="text-sm text-biru-tua font-medium">Tentang Suara</span>
+          <ul class="flex flex-wrap items-center gap-y-2 gap-x-4 text-sm">
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                class="text-biru-tua/60 hover:text-biru-tua duration-200"
+                href="https://www.suara.com/pages/redaksi"
+                >Redaksi</a
+              >
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                class="text-biru-tua/60 hover:text-biru-tua duration-200"
+                href="https://www.suara.com/pages/kontak"
+                >Kontak</a
+              >
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                class="text-biru-tua/60 hover:text-biru-tua duration-200"
+                href="https://www.suara.com/pages/tentangkami"
+                >Tentang Kami</a
+              >
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                class="text-biru-tua/60 hover:text-biru-tua duration-200"
+                href="https://www.suara.com/pages/karir"
+                >Karir</a
+              >
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                class="text-biru-tua/60 hover:text-biru-tua duration-200"
+                href="https://www.suara.com/pages/pedomanmediasiber"
+                >Pedoman Media Siber</a
+              >
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                class="text-biru-tua/60 hover:text-biru-tua duration-200"
+                href="https://www.suara.com/pages/kebijakanprivasi"
+                >Kebijakan Privasi</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 justify-between py-6">
+        <div class="flex flex-col gap-2 items-start">
+          <span class="text-sm font-medium text-biru-tua">Ikuti kami</span>
+          <ul class="flex items-center gap-2">
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                href="https://www.instagram.com/suaradotcom"
+                class="flex items-center gap-3 rounded-full bg-biru-tua hover:bg-gold duration-200 text-sm h-9 w-9 justify-center"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  class="bi bi-instagram text-krem"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                href="https://x.com/suaradotcom"
+                class="flex items-center gap-3 rounded-full bg-biru-tua hover:bg-gold duration-200 text-sm h-9 w-9 justify-center"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  class="bi bi-twitter-x text-krem"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-disabled="true"
+                href="https://www.tiktok.com/@suaradotcom"
+                class="flex items-center gap-3 rounded-full bg-biru-tua hover:bg-gold duration-200 text-sm h-9 w-9 justify-center"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  class="bi bi-tiktok text-krem"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"
+                  />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <span class="text-sm text-biru-tua/60 text-right"
+          >© 2026 suara.com - All Rights Reserved.</span
+        >
+      </div>
+    </footer>
+
+    <script type="module" src="/js/floating-berbuka.js"></script>
     <script src="/js/nav.js" defer></script>
     <script type="module" src="/js/quran-list.js"></script>
     <script type="module" src="/js/quran.js"></script>

@@ -79,3 +79,27 @@ async function loadNext(loc) {
 onLocationChange(loadNext);
 const saved = getSavedLocation();
 saved ? loadNext(saved) : detectLocation();
+
+const cards = document.querySelectorAll("[data-card]");
+const HOVER_DELAY = 80; // ms: menahan perpindahan saat mouse hanya melintas
+
+let timerCard;
+
+function setActive(active) {
+  cards.forEach((c) => (c.dataset.active = String(c === active)));
+}
+
+cards.forEach((card) => {
+  // hanya mouse; layar sentuh memakai klik di bawah
+  card.addEventListener("pointerenter", (e) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(timerCard);
+    timerCard = setTimeout(() => setActive(card), HOVER_DELAY);
+  });
+  card.addEventListener("pointerleave", () => clearTimeout(timerCard));
+
+  card.addEventListener("focusin", () => setActive(card)); // navigasi keyboard
+  card.addEventListener("click", () => setActive(card)); // ketuk di layar sentuh
+});
+
+setActive(cards[0]);

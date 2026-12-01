@@ -17,7 +17,7 @@
     />
   </head>
   <body>
-    <header class="relative bg-biru-tua xl:h-[380px]">
+    <header class="relative bg-biru-tua lg:h-[380px]">
       <!-- PATTERN -->
       <svg
         class="pointer-events-none absolute inset-0 z-0 h-full w-full text-gold"
@@ -60,11 +60,11 @@
 
       <nav
         id="navOuter"
-        class="fixed top-0 inset-x-0 z-40 flex justify-center px-0 md:px-4 pt-5 pointer-events-none transition-[padding] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
+        class="fixed top-0 inset-x-0 z-40 flex justify-center px-0 md:px-0 lg:px-6 pt-5 pointer-events-none transition-[padding] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
       >
         <div
           id="navInner"
-          class="relative pointer-events-auto flex w-full max-w-full items-center justify-between px-6 md:px-12 py-3 rounded-full font-medium text-krem transition-[max-width,padding,color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
+          class="relative pointer-events-auto flex w-full max-w-full items-center justify-between px-6 sm:px-16 py-3 md:py-1.5 rounded-full font-medium text-krem transition-[max-width,padding,color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
         >
           <!-- LAPISAN LATAR: hanya opacity yang beranimasi -->
           <span
@@ -73,7 +73,7 @@
             class="pointer-events-none absolute inset-0 -z-10 rounded-full border-y border-white/40 bg-krem opacity-0 shadow-md backdrop-blur-2xl transition-opacity duration-500 ease-out motion-reduce:transition-none"
           ></span>
 
-          <div><span>Logo</span></div>
+          <div><a href="/">Logo</a></div>
 
           <ul
             class="hidden md:flex text-base items-center justify-between gap-2 whitespace-nowrap"
@@ -147,7 +147,7 @@
           role="dialog"
           aria-modal="true"
           aria-label="Menu navigasi"
-          class="absolute right-0 top-0 flex h-full w-[80%] max-w-xs flex-col bg-biru-tua px-5 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-krem shadow-2xl invisible [transform:translateX(100%)] transition-[transform,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none group-data-[open=true]:visible group-data-[open=true]:[transform:translateX(0)]"
+          class="absolute right-0 top-0 flex h-full w-[80%] max-w-xs flex-col bg-biru-tua px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-krem shadow-2xl invisible [transform:translateX(100%)] transition-[transform,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none group-data-[open=true]:visible group-data-[open=true]:[transform:translateX(0)]"
         >
           <!-- PATTERN -->
           <svg
@@ -221,7 +221,8 @@
           </div>
 
           <nav class="mt-8 flex flex-col gap-1" aria-label="Menu utama">
-            <button
+            <a
+              href="index.html#suara-waktu"
               type="button"
               data-target="suara-waktu"
               class="drawer-link flex w-full items-center gap-3 rounded-xl py-3 text-left text-base transition hover:bg-biru-tua/5 data-[active=true]:bg-biru-tua data-[active=true]:text-krem cursor-pointer"
@@ -242,10 +243,10 @@
                 <path d="M18 8L22 12L18 16" />
                 <path d="M2 12H22" />
               </svg>
-            </button>
+            </a>
 
-            <button
-              type="button"
+            <a
+              href="index.html#suara-kebaikan"
               data-target="suara-kebaikan"
               class="drawer-link flex w-full items-center gap-3 rounded-xl py-3 text-left text-base transition hover:bg-biru-tua/5 data-[active=true]:bg-biru-tua data-[active=true]:text-krem cursor-pointer"
             >
@@ -265,10 +266,10 @@
                 <path d="M18 8L22 12L18 16" />
                 <path d="M2 12H22" />
               </svg>
-            </button>
+            </a>
 
-            <button
-              type="button"
+            <a
+              href="index.html#suara-inspirasi"
               data-target="suara-inspirasi"
               class="drawer-link flex w-full items-center gap-3 rounded-xl py-3 text-left text-base transition hover:bg-biru-tua/5 data-[active=true]:bg-biru-tua data-[active=true]:text-krem cursor-pointer"
             >
@@ -288,7 +289,7 @@
                 <path d="M18 8L22 12L18 16" />
                 <path d="M2 12H22" />
               </svg>
-            </button>
+            </a>
           </nav>
 
           <div
@@ -301,14 +302,14 @@
       </div>
 
       <div
-        class="relative z-10 mx-auto px-6 pt-28 pb-12 xl:px-16 xl:pt-28 xl:pb-16"
+        class="relative z-10 mx-auto px-6 sm:px-16 md:px-32 lg:px-16 pt-28 pb-12 xl:px-16 xl:pt-28 xl:pb-16"
       >
         <div
-          class="flex flex-col gap-6 items-start xl:flex-row xl:items-end justify-between"
+          class="flex flex-col gap-6 items-start lg:flex-row lg:items-end justify-between"
         >
           <div>
             <h1
-              class="font-semibold text-4xl xl:text-6xl text-krem [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
+              class="font-semibold text-4xl lg:text-5xl text-krem [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
             >
               The Reminder
             </h1>
@@ -364,7 +365,7 @@
           </div>
 
           <div
-            class="border-y border-white/40 shadow-md text-krem bg-white/10 backdrop-blur-md rounded-2xl px-4 py-3 xl:max-w-[350px] w-full"
+            class="border-y border-white/40 shadow-md text-krem bg-white/10 backdrop-blur-md rounded-2xl px-4 py-3 md:max-w-[350px] w-full"
           >
             <div class="flex gap-16 justify-between items-end">
               <div class="flex flex-col gap-1">
@@ -467,13 +468,13 @@
 
         <!-- KONTEN SECTION -->
         <div
-          class="relative z-10 flex flex-col mx-auto justify-center items-center px-6 xl:px-16 py-12 xl:py-24"
+          class="relative z-10 flex flex-col mx-auto justify-center items-center px-6 sm:px-16 md:px-32 lg:px-16 xl:px-16 py-12 xl:py-24"
         >
-          <div class="max-w-3xl w-full text-biru-tua">
+          <div class="max-w-5xl w-full text-biru-tua">
             <div class="flex flex-col items-start mb-3">
               <div class=" ">
                 <h2
-                  class="text-biru-tua mb-2 text-2xl font-semibold [text-shadow:0_2px_6px_rgba(0,0,0,0.15)]"
+                  class="text-biru-tua mb-2 text-2xl lg:text-3xl lg:max-w-2xl font-semibold [text-shadow:0_2px_6px_rgba(0,0,0,0.15)]"
                 >
                   Jadwal Imsakiyah
                   <span data-imsakiyah-location></span>, Ramadhan 1448 H / 2027
@@ -719,7 +720,10 @@
       </div>
     </main>
 
-    <footer class="bg-krem/70 pt-6 xl:pt-12 px-6 xl:px-16 flex flex-col">
+    <footer
+      data-bk-footer
+      class="bg-krem/70 pt-6 xl:pt-12 px-6 sm:px-16 md:px-32 lg:px-16 xl:px-16 flex flex-col"
+    >
       <div
         class="flex flex-col xl:flex-row items-start pb-6 justify-between border-b border-biru-tua/20"
       >

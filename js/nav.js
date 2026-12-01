@@ -66,16 +66,23 @@ const onScroll = () => {
 
 // klik menu desktop -> scroll halus ke section
 links.forEach((link) => {
-  link.addEventListener("click", () => {
-    document
-      .getElementById(link.dataset.target)
-      ?.scrollIntoView({ behavior: "smooth" });
-  });
+  link.addEventListener("click", () => goToSection(link.dataset.target));
 });
 
 window.addEventListener("scroll", onScroll, { passive: true });
 window.addEventListener("resize", onScroll);
 onScroll();
+
+/* ===== NAVIGASI ANTAR HALAMAN ===== */
+const INDEX_URL = "index.html"; // ubah ke "/" kalau situs memakai URL tanpa .html
+const isIndex = document.body.dataset.page === "index";
+
+// di index: scroll halus. di halaman lain: pindah ke index.html lalu ke section tujuan
+function goToSection(id) {
+  if (isIndex)
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  else window.location.href = `${INDEX_URL}#${id}`;
+}
 
 /* ================= DRAWER (MOBILE) ================= */
 const drawer = document.getElementById("drawer");
@@ -115,11 +122,11 @@ document.addEventListener("keydown", (e) => {
 
 // klik menu -> tutup drawer lalu scroll halus
 drawerLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    setDrawer(false);
-    document
-      .getElementById(link.dataset.target)
-      ?.scrollIntoView({ behavior: "smooth" });
+  link.addEventListener("click", (e) => {
+    setDrawer(false); // sebelumnya: closeDrawer(false)
+    if (!isIndex) return; // halaman lain: biarkan href="index.html#..." yang bekerja
+    e.preventDefault();
+    goToSection(link.dataset.target);
   });
 });
 
