@@ -3,36 +3,28 @@ const berita = [
     kategori: "Otomotif",
     judul:
       "Berapa Saldo E-Toll yang Dibutuhkan dari Semarang ke Jakarta untuk Arus Balik? Ini Rinciannya",
-    gambar: "/assets/images/news/92730-gerbang-tol-kalikangkung-semarang.jpg",
+    gambar: "/assets/images/news/92730-gerbang-tol-kalikangkung-semarang.webp",
     url: "https://www.suara.com/",
   },
   {
     kategori: "Lifestyle",
     judul:
       "Promo KFC Lebaran 2026: Super Besar 1 Mulai Rp23 Ribuan, Ada Bucket Hemat untuk Keluarga",
-    gambar: "/assets/images/news/69388-promo-kfc-attack-chicken.jpg",
+    gambar: "/assets/images/news/69388-promo-kfc-attack-chicken.webp",
     url: "https://www.suara.com/",
   },
   {
     kategori: "Lifestyle",
     judul:
       "Cara Atur Jadwal Puasa Syawal dan Qadha agar Selesai Sebelum Masuk Bulan Dzulqa'dah, Wajib Catat",
-    gambar: "/assets/images/news/kurma.jpg",
+    gambar: "/assets/images/news/kurma.webp",
     url: "https://www.suara.com/",
   },
   {
     kategori: "Bisnis",
     judul:
       "EV Kian Diminati, Transaksi SPKLU PLN Tembus Rekor Tertinggi 18.088 Kali pada H+2 Idulfitri 1447 H",
-    gambar: "/assets/images/news/95851-pln.jpg",
-    url: "https://www.suara.com/",
-  },
-
-  {
-    kategori: "Bisnis",
-    judul:
-      "EV Kian Diminati, Transaksi SPKLU PLN Tembus Rekor Tertinggi 18.088 Kali pada H+2 Idulfitri 1447 H",
-    gambar: "/assets/images/news/95851-pln.jpg",
+    gambar: "/assets/images/news/95851-pln.webp",
     url: "https://www.suara.com/",
   },
 
@@ -40,7 +32,7 @@ const berita = [
     kategori: "Bisnis",
     judul:
       "EV Kian Diminati, Transaksi SPKLU PLN Tembus Rekor Tertinggi 18.088 Kali pada H+2 Idulfitri 1447 H",
-    gambar: "/assets/images/news/95851-pln.jpg",
+    gambar: "/assets/images/news/95851-pln.webp",
     url: "https://www.suara.com/",
   },
 
@@ -48,7 +40,15 @@ const berita = [
     kategori: "Bisnis",
     judul:
       "EV Kian Diminati, Transaksi SPKLU PLN Tembus Rekor Tertinggi 18.088 Kali pada H+2 Idulfitri 1447 H",
-    gambar: "/assets/images/news/95851-pln.jpg",
+    gambar: "/assets/images/news/95851-pln.webp",
+    url: "https://www.suara.com/",
+  },
+
+  {
+    kategori: "Bisnis",
+    judul:
+      "EV Kian Diminati, Transaksi SPKLU PLN Tembus Rekor Tertinggi 18.088 Kali pada H+2 Idulfitri 1447 H",
+    gambar: "/assets/images/news/95851-pln.webp",
     url: "https://www.suara.com/",
   },
   // tambah berita lain di sini
