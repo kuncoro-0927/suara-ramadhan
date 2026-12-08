@@ -3,7 +3,7 @@ import { getBulan } from "./api.js";
 import {
   getSavedLocation,
   onLocationChange,
-  detectLocation,
+  // detectLocation,
 } from "./location.js";
 
 let timer;
@@ -76,9 +76,14 @@ async function loadNext(loc) {
 }
 
 /* ===== INIT ===== */
+// onLocationChange(loadNext);
+// const saved = getSavedLocation();
+// saved ? loadNext(saved) : detectLocation();
+
 onLocationChange(loadNext);
 const saved = getSavedLocation();
-saved ? loadNext(saved) : detectLocation();
+if (saved) loadNext(saved);
+else setLocation(DEFAULT_LOC).catch(console.error);
 
 const cards = document.querySelectorAll("[data-card]");
 const HOVER_DELAY = 80; // ms: menahan perpindahan saat mouse hanya melintas

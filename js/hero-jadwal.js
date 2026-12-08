@@ -4,7 +4,7 @@ import { getHari } from "./api.js";
 import {
   getSavedLocation,
   onLocationChange,
-  detectLocation,
+  // detectLocation,
 } from "./location.js";
 const elDate = $("today-date");
 let dateKey = null;
@@ -113,6 +113,11 @@ async function load(loc) {
 }
 
 /* ===== INIT ===== */
+// onLocationChange(load);
+// const saved = getSavedLocation();
+// saved ? load(saved) : detectLocation(); // hanya satu file yang boleh memanggil ini
+
 onLocationChange(load);
 const saved = getSavedLocation();
-saved ? load(saved) : detectLocation(); // hanya satu file yang boleh memanggil ini
+if (saved) load(saved);
+else setLocation(DEFAULT_LOC).catch(console.error);

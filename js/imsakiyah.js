@@ -68,6 +68,6 @@ const saved = getSavedLocation();
 if (saved) {
   load(saved);
 } else {
-  setLocText("Mendeteksi lokasi...");
-  showMessage("Mendeteksi lokasi...");
+  setLocText("Memuat lokasi...");
+  showMessage("Memuat jadwal...");
 }
