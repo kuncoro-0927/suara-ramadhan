@@ -142,7 +142,7 @@
         ></div>
 
         <!-- panel -->
-        <aside
+          <aside
           role="dialog"
           aria-modal="true"
           aria-label="Menu navigasi"
@@ -192,7 +192,7 @@
             <rect width="100%" height="100%" fill="url(#hasilperhitungan)" />
           </svg>
 
-          <div class="flex items-center justify-between">
+          <div class="relative z-10 flex shrink-0 items-center justify-between">
             <span class="text-lg font-semibold">Logo</span>
             <button
               type="button"
@@ -219,163 +219,171 @@
             </button>
           </div>
 
-          <nav class="mt-8 flex flex-col gap-1" aria-label="Menu utama">
-            <a
-              href="index.html#suara-waktu"
-              type="button"
-              data-target="suara-waktu"
-              class="drawer-link flex w-full items-center gap-3 rounded-xl py-3 text-left text-base transition hover:bg-biru-tua/5 data-[active=true]:bg-biru-tua data-[active=true]:text-krem cursor-pointer"
-            >
-              <span class="flex-1">Suara &amp; Waktu</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-move-right preview-icon opacity-50"
+          <div
+            class="relative z-10 mt-8 min-h-0 flex-1 overflow-y-auto overscroll-contain"
+          >
+            <nav class="flex flex-col gap-1" aria-label="Menu utama">
+              <a
+                href="index.html#suara-waktu"
+                type="button"
+                data-target="suara-waktu"
+                class="drawer-link flex w-full items-center gap-3 rounded-xl py-3 text-left text-base transition hover:bg-biru-tua/5 data-[active=true]:bg-biru-tua data-[active=true]:text-krem cursor-pointer"
               >
-                <path d="M18 8L22 12L18 16" />
-                <path d="M2 12H22" />
-              </svg>
-            </a>
+                <span class="flex-1">Suara &amp; Waktu</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-move-right preview-icon opacity-50"
+                >
+                  <path d="M18 8L22 12L18 16" />
+                  <path d="M2 12H22" />
+                </svg>
+              </a>
 
-            <a
-              href="index.html#suara-kebaikan"
-              data-target="suara-kebaikan"
-              class="drawer-link flex w-full items-center gap-3 rounded-xl py-3 text-left text-base transition hover:bg-biru-tua/5 data-[active=true]:bg-biru-tua data-[active=true]:text-krem cursor-pointer"
-            >
-              <span class="flex-1">Suara Kebaikan</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-move-right preview-icon opacity-50"
+              <a
+                href="index.html#suara-kebaikan"
+                data-target="suara-kebaikan"
+                class="drawer-link flex w-full items-center gap-3 rounded-xl py-3 text-left text-base transition hover:bg-biru-tua/5 data-[active=true]:bg-biru-tua data-[active=true]:text-krem cursor-pointer"
               >
-                <path d="M18 8L22 12L18 16" />
-                <path d="M2 12H22" />
-              </svg>
-            </a>
+                <span class="flex-1">Suara Kebaikan</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-move-right preview-icon opacity-50"
+                >
+                  <path d="M18 8L22 12L18 16" />
+                  <path d="M2 12H22" />
+                </svg>
+              </a>
 
-            <a
-              href="index.html#suara-inspirasi"
-              data-target="suara-inspirasi"
-              class="drawer-link flex w-full items-center gap-3 rounded-xl py-3 text-left text-base transition hover:bg-biru-tua/5 data-[active=true]:bg-biru-tua data-[active=true]:text-krem cursor-pointer"
-            >
-              <span class="flex-1">Suara Inspirasi</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-move-right preview-icon opacity-50"
+              <a
+                href="index.html#suara-inspirasi"
+                data-target="suara-inspirasi"
+                class="drawer-link flex w-full items-center gap-3 rounded-xl py-3 text-left text-base transition hover:bg-biru-tua/5 data-[active=true]:bg-biru-tua data-[active=true]:text-krem cursor-pointer"
               >
-                <path d="M18 8L22 12L18 16" />
-                <path d="M2 12H22" />
-              </svg>
-            </a>
-          </nav>
+                <span class="flex-1">Suara Inspirasi</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-move-right preview-icon opacity-50"
+                >
+                  <path d="M18 8L22 12L18 16" />
+                  <path d="M2 12H22" />
+                </svg>
+              </a>
+            </nav>
 
-          <!-- Media partner -->
-          <div class="mt-6 flex flex-col">
-            <div class="text-krem/60 text-sm">Media Partner</div>
-            <div class="mt-2 grid grid-cols-2 gap-2">
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/suara.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/matamata.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/bolatimes.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/hitekno.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/dewiku.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/mobimoto.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/guideku.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/himedik.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/regional.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/clickmov.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/yoursay.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/serbada.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/theind.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/beritahits.svg"
-                alt=""
-              />
-              <img
-                class="w-full h-full"
-                src="assets/images/partner/iklandisini.svg"
-                alt=""
-              />
+            <!-- Media partner -->
+            <div class="mt-6">
+              <div class="text-sm text-krem/60">Media Partner</div>
+              <div class="mt-2 grid grid-cols-2 gap-2">
+                <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/suara.svg"
+                  alt=""
+                />
+                <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/matamata.svg"
+                  alt=""
+                />
+                  <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/bolatimes.svg"
+                  alt=""
+                />
+                  <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/hitekno.svg"
+                  alt=""
+                />
+                  <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/dewiku.svg"
+                  alt=""
+                />
+                  <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/mobimoto.svg"
+                  alt=""
+                />
+                  <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/guideku.svg"
+                  alt=""
+                />
+                  <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/himedik.svg"
+                  alt=""
+                />
+                  <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/regional.svg"
+                  alt=""
+                />
+                  <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/clickmov.svg"
+                  alt=""
+                />
+                  <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/yoursay.svg"
+                  alt=""
+                />
+                  <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/serbada.svg"
+                  alt=""
+                />
+                  <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/theind.svg"
+                  alt=""
+                />
+                  <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/beritahits.svg"
+                  alt=""
+                />
+                  <img
+                  class="h-8 w-full object-contain"
+                  src="assets/images/partner/iklandisini.svg"
+                  alt=""
+                />
+               
+              </div>
             </div>
           </div>
-         <div
-            class="mt-auto flex items-center gap-3 border-t border-biru-tua/10 pt-5"
+
+          <div
+            class="relative z-10 mt-4 flex shrink-0 items-center gap-3 border-t border-krem/10 pt-5"
           >
-            <span class="text-sm text-krem/60">© 2026 suara.com - All Rights Reserved.</span>
+            <span class="text-sm text-krem/60"
+              >© 2026 suara.com - All Rights Reserved.</span
+            >
           </div>
         </aside>
       </div>
