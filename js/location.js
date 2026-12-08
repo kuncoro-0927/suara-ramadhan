@@ -3,7 +3,8 @@ import { cariKota } from "./api.js";
 
 const KEY = "kota";
 export const DEFAULT_LOC = {
-  q: "jakarta",
+  id: "58a2fc6ed39fd083f55d4182bf88826d",
+  q: "jakarta", // cadangan: dipakai hanya bila id kosong
   name: "Kota Jakarta",
   tz: "Asia/Jakarta",
 };
@@ -185,3 +186,13 @@ $("btn-gps-main")?.addEventListener("click", () => {
   openModal(); // supaya status "Mencari lokasimu..." / error terlihat
   detectLocation(true); // sukses -> modal menutup sendiri
 });
+
+/* ===== LOKASI BAWAAN: sekali, untuk semua halaman ===== */
+function ensureDefault() {
+  if (!getSavedLocation()) setLocation(DEFAULT_LOC).catch(console.error);
+}
+
+// Tunggu semua modul halaman mendaftarkan listener-nya dulu.
+// Modul (type="module") selalu selesai dieksekusi sebelum DOMContentLoaded.
+if (document.readyState === "complete") ensureDefault();
+else document.addEventListener("DOMContentLoaded", ensureDefault);
