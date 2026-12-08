@@ -39,7 +39,7 @@
   transition: opacity 0.2s;
 }
 .group:hover .surah-pattern {
-  opacity: 0.15;
+  opacity: 0.12;
 }
 
 /* Hilangkan tombol clear bawaan Chrome, Edge, Safari */
