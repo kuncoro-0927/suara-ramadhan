@@ -1,15 +1,21 @@
 const IMG = "./assets/images/the-reminder.jpg";
-const Takis1 = "./assets/images/takis1.png";
+const Takis1 = "./assets/images/inspirasi/takis1.webp";
+const Takis2 = "./assets/images/inspirasi/takis2.webp";
+const Takis3 = "./assets/images/inspirasi/takis3.webp";
+const Takis4 = "./assets/images/inspirasi/takis4.webp";
+const Takis9 = "./assets/images/inspirasi/takis9.webp";
+const Takis10 = "./assets/images/inspirasi/takis10.webp";
+
 const contents = {
-  takis: [{ src: Takis1 }, { src: Takis1 }, { src: Takis1 }, { src: Takis1 }],
-  skeptis: [{ src: Takis1 }, { src: Takis1 }],
-  serasa: [{ src: Takis1 }, { src: Takis1 }],
+  takis: [{ src: Takis1 }, { src: Takis2 }, { src: Takis3 }, { src: Takis4 }],
+  skeptis: [{ src: Takis9 }, { src: Takis9 }],
+  serasa: [{ src: Takis10 }, { src: Takis10 }],
   bersuaramadan: [
     {
       src: Takis1,
     },
     {
-      src: Takis1,
+      src: Takis2,
     },
   ],
 };

@@ -29,26 +29,18 @@ const berita = [
   },
 
   {
-    kategori: "Bisnis",
+    kategori: "Lifestyle",
     judul:
-      "EV Kian Diminati, Transaksi SPKLU PLN Tembus Rekor Tertinggi 18.088 Kali pada H+2 Idulfitri 1447 H",
-    gambar: "/assets/images/news/95851-pln.webp",
+      "ASN dan Pegawai Swasta WFA Lebaran Sampai Kapan? Ini Jadwal Resminya",
+    gambar: "/assets/images/news/asn.webp",
     url: "https://www.suara.com/",
   },
 
   {
-    kategori: "Bisnis",
+    kategori: "Otomotif",
     judul:
-      "EV Kian Diminati, Transaksi SPKLU PLN Tembus Rekor Tertinggi 18.088 Kali pada H+2 Idulfitri 1447 H",
-    gambar: "/assets/images/news/95851-pln.webp",
-    url: "https://www.suara.com/",
-  },
-
-  {
-    kategori: "Bisnis",
-    judul:
-      "EV Kian Diminati, Transaksi SPKLU PLN Tembus Rekor Tertinggi 18.088 Kali pada H+2 Idulfitri 1447 H",
-    gambar: "/assets/images/news/95851-pln.webp",
+      "Total Tarif Tol Yogyakarta-Jakarta pada Arus Balik Lebaran 2026, Sampai Rp1 Juta?",
+    gambar: "/assets/images/news/tol-prambanan.webp",
     url: "https://www.suara.com/",
   },
   // tambah berita lain di sini
@@ -104,8 +96,12 @@ const newsstep = () =>
 prev.addEventListener("click", () => newstrack.scrollBy({ left: -newsstep() }));
 next.addEventListener("click", () => newstrack.scrollBy({ left: newsstep() }));
 
-prevMobile.addEventListener("click", () => newstrack.scrollBy({ left: -newsstep() }));
-nextMobile.addEventListener("click", () => newstrack.scrollBy({ left: newsstep() }));
+prevMobile.addEventListener("click", () =>
+  newstrack.scrollBy({ left: -newsstep() }),
+);
+nextMobile.addEventListener("click", () =>
+  newstrack.scrollBy({ left: newsstep() }),
+);
 
 newstrack.addEventListener("scroll", update, { passive: true });
 window.addEventListener("resize", update);
