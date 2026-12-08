@@ -590,7 +590,7 @@
      C0.375,0.15 0.46,0.04 0.488,0.012 Z"
               />
 
-              <clipPath id="photoClip">
+              <clipPath id="photoClipHtml" clipPathUnits="objectBoundingBox">
                 <use
                   href="#shape"
                   transform="translate(0.04 0.04) scale(0.92)"
@@ -609,20 +609,25 @@
               stroke="url(#goldLine)"
               stroke-width="0.004"
             />
+          </svg>
 
-            <!-- Foto -->
-            <image
-              href="/assets/images/hero.webp"
-              x="0"
-              y="0"
-              width="1"
-              height="1"
-              fetchPriority="high"
-              preserveAspectRatio="xMidYMid slice"
-              clip-path="url(#photoClip)"
-            />
+          <!-- Foto: <img> biasa, dipotong dengan bentuk bingkai -->
+          <img
+            src="/assets/images/hero.webp"
+            alt=""
+            width="500"
+            height="500"
+            fetchpriority="high"
+            decoding="async"
+            class="absolute inset-0 z-20 h-full w-full object-cover [clip-path:url(#photoClipHtml)]"
+          />
 
-            <!-- Outline tipis foto biar tepinya tegas -->
+          <!-- Outline tipis di tepi foto (di atas foto) -->
+          <svg
+            viewBox="0 0 1 1"
+            class="pointer-events-none absolute inset-0 z-30 h-full w-full overflow-visible"
+            aria-hidden="true"
+          >
             <use
               href="#shape"
               transform="translate(0.04 0.04) scale(0.92)"

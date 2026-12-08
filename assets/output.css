@@ -1379,6 +1379,9 @@
     --tw-outline-style: none;
     outline-style: none;
   }
+  .\[clip-path\:url\(\#photoClipHtml\)\] {
+    clip-path: url(#photoClipHtml);
+  }
   .\[text-shadow\:0_2px_6px_rgba\(0\,0\,0\,0\.15\)\] {
     text-shadow: 0 2px 6px rgba(0,0,0,0.15);
   }
