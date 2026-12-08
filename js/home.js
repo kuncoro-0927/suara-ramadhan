@@ -5,6 +5,7 @@ import {
   onLocationChange,
   // detectLocation,
   DEFAULT_LOC,
+  setLocation,
 } from "./location.js";
 
 let timer;
@@ -77,10 +78,6 @@ async function loadNext(loc) {
 }
 
 /* ===== INIT ===== */
-// onLocationChange(loadNext);
-// const saved = getSavedLocation();
-// saved ? loadNext(saved) : detectLocation();
-
 onLocationChange(loadNext);
 const saved = getSavedLocation();
 if (saved) loadNext(saved);
