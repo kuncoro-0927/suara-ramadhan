@@ -16,22 +16,24 @@
       rel="stylesheet"
     />
   </head>
-  <body data-page="index">
+  <body data-page="index" class="">
     <header
       data-bk-watch
-      class="relative px-6 py-12 sm:px-16 md:px-32 lg:px-16 xl:px-16 text-white overflow-hidden bg-biru-tua min-h-screen"
+      class="relative text-white overflow-hidden bg-biru-tua min-h-screen"
     >
       <svg
         viewBox="0 0 1200 300"
         preserveAspectRatio="xMidYMax slice"
-        class="pointer-events-none absolute bottom-0 left-0 z-0 h-[200px] xl:h-[300px] lg:w-1/2 text-black opacity-25 md:h-[280px]"
+        class="pointer-events-none absolute bottom-0 left-0 z-0 h-[200px] xl:h-[300px] lg:w-[70%] text-black opacity-25 md:h-[280px]"
         style="
-          -webkit-mask-image: linear-gradient(
-            to top,
-            black 30%,
-            transparent 95%
-          );
-          mask-image: linear-gradient(to top, black 30%, transparent 95%);
+          -webkit-mask-image:
+            linear-gradient(to top, black 30%, transparent 95%),
+            linear-gradient(to right, black 45%, transparent 100%);
+          -webkit-mask-composite: source-in;
+          mask-image:
+            linear-gradient(to top, black 30%, transparent 95%),
+            linear-gradient(to right, black 45%, transparent 100%);
+          mask-composite: intersect;
         "
         aria-hidden="true"
       >
@@ -98,7 +100,7 @@
 
       <nav
         id="navOuter"
-        class="fixed top-0 inset-x-0 z-40 flex justify-center px-0 md:px-0 lg:px-6 pt-5 pointer-events-none transition-[padding] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
+        class="fixed top-0 inset-x-0 z-40 flex justify-center px-0 md:px-0 lg:px-6 mx-auto max-w-[1280px] py-5 pointer-events-none transition-[padding] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
       >
         <div
           id="navInner"
@@ -330,6 +332,87 @@
             </a>
           </nav>
 
+          <!-- Media partner -->
+          <div class="mt-6 flex flex-col">
+            <div class="text-krem/60 text-sm">Media Partner</div>
+            <div class="mt-2 grid grid-cols-2 gap-2">
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/suara.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/matamata.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/bolatimes.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/hitekno.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/dewiku.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/mobimoto.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/guideku.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/himedik.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/regional.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/clickmov.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/yoursay.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/serbada.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/theind.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/beritahits.svg"
+                alt=""
+              />
+              <img
+                class="w-full h-full"
+                src="assets/images/partner/iklandisini.svg"
+                alt=""
+              />
+            </div>
+          </div>
           <div
             class="mt-auto flex items-center gap-3 border-t border-biru-tua/10 pt-5"
           >
@@ -339,150 +422,154 @@
         </aside>
       </div>
 
-      <!-- Teks (mandiri) -->
-      <div class="relative z-35 mt-20 flex flex-col gap-2">
-        <h1
-          class="font-medium font-heading text-krem text-4xl lg:text-6xl leading-tight [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
-        >
-          Ramadhan Kareem, <br />1448 Hijriah
-        </h1>
-        <span class="font-medium text-base text-gold"
-          >Menyambut bulan yang selalu dinanti</span
-        >
-        <p class="text-sm text-krem">
-          Sebulan untuk kembali pelan-pelan pada waktu, Al-Qur'an, dan kebaikan
-        </p>
+      <div
+        class="relative mx-auto min-h-screen w-full max-w-[1280px] px-6 py-20 sm:px-16 md:px-32 lg:px-16 xl:px-16"
+      >
+        <!-- Teks (mandiri) -->
+        <div class="relative z-35 flex flex-col gap-2 mt-12 xl:mt-14">
+          <h1
+            class="font-medium font-heading text-krem text-4xl lg:text-5xl xl:text-6xl leading-tight [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
+          >
+            Ramadhan Kareem, <br />1448 Hijriah
+          </h1>
+          <span class="font-medium text-base text-gold"
+            >Menyambut bulan yang selalu dinanti</span
+          >
+          <p class="text-sm text-krem">
+            Sebulan untuk kembali pelan-pelan pada waktu, Al-Qur'an, dan
+            kebaikan
+          </p>
 
-        <div
-          class="border-y border-white/40 shadow-md bg-white/10 mt-6 backdrop-blur-md rounded-2xl px-4 py-3 w-full sm:w-fit flex justify-between gap-8 items-end"
-        >
-          <div class="flex flex-col gap-1">
-            <!-- klik lokasi -> buka modal -->
-            <button
-              type="button"
-              id="btn-open-modal"
-              class="flex items-center gap-1 cursor-pointer hover:brightness-115 transition w-fit"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#ddaa54"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+          <div
+            class="border-y border-white/40 shadow-md bg-white/10 mt-6 backdrop-blur-md rounded-2xl px-4 py-3 w-full sm:w-fit flex justify-between gap-8 items-end"
+          >
+            <div class="flex flex-col gap-1">
+              <!-- klik lokasi -> buka modal -->
+              <button
+                type="button"
+                id="btn-open-modal"
+                class="flex items-center gap-1 cursor-pointer hover:brightness-115 transition w-fit"
               >
-                <path
-                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-                />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span
-                id="loc-name"
-                class="text-xs font-medium uppercase text-gold"
-              >
-                Memuat lokasi...
-              </span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#ddaa54"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#ddaa54"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span
+                  id="loc-name"
+                  class="text-xs font-medium uppercase text-gold"
+                >
+                  Memuat lokasi...
+                </span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#ddaa54"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
 
-            <span id="event-name" class="text-xl text-krem">Maghrib</span>
-            <div class="text-sm text-krem/60">
-              <span id="event-time">--.--</span>
+              <span id="event-name" class="text-xl text-krem">Maghrib</span>
+              <div class="text-sm text-krem/60">
+                <span id="event-time">--.--</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-start">
+              <span id="countdown" class="text-gold text-2xl">--:--:--</span>
+              <span id="event-label" class="text-[12px] text-krem/60"> </span>
             </div>
           </div>
-
-          <div class="flex flex-col items-start">
-            <span id="countdown" class="text-gold text-2xl">--:--:--</span>
-            <span id="event-label" class="text-[12px] text-krem/60"> </span>
-          </div>
         </div>
-      </div>
 
-      <!-- Foto dalam frame ornamen + pattern -->
-      <div
-        class="relative z-10 mx-auto mt-12 h-[350px] w-[350px] sm:h-[350px] sm:w-[350px] lg:absolute lg:mx-0 lg:mt-0 lg:mb-0 lg:bottom-auto lg:left-auto lg:right-[4%] lg:top-1/2 lg:h-[400px] lg:w-[400px] xl:h-[500px] xl:w-[500px] lg:-translate-y-1/2"
-      >
-        <!-- Pattern di sekeliling frame -->
-        <svg
-          class="pointer-events-none absolute -inset-[25%] z-0 h-[150%] w-[140%] text-gold"
-          style="
-            opacity: 0.15;
-            -webkit-mask-image: radial-gradient(
-              circle at center,
-              black 45%,
-              transparent 65%
-            );
-            mask-image: radial-gradient(
-              circle at center,
-              black 45%,
-              transparent 65%
-            );
-          "
-          aria-hidden="true"
+        <!-- Foto dalam frame ornamen + pattern -->
+        <div
+          class="relative z-10 mx-auto mt-12 h-[350px] w-[350px] sm:h-[350px] sm:w-[350px] lg:absolute lg:mx-0 lg:mt-0 lg:mb-0 lg:bottom-auto lg:left-auto lg:right-[4%] lg:top-1/2 lg:h-[400px] lg:w-[400px] xl:h-[500px] xl:w-[500px] lg:-translate-y-1/2"
         >
-          <defs>
-            <pattern
-              id="islamicPatternFrame"
-              width="60"
-              height="60"
-              patternUnits="userSpaceOnUse"
-            >
-              <g fill="none" stroke="currentColor" stroke-width="1">
-                <!-- bintang 8 sudut -->
-                <rect x="14" y="14" width="32" height="32" />
-                <rect
-                  x="14"
-                  y="14"
-                  width="32"
-                  height="32"
-                  transform="rotate(45 30 30)"
-                />
-                <!-- lingkaran penghubung di sudut tile -->
-                <circle cx="0" cy="0" r="8" />
-                <circle cx="60" cy="0" r="8" />
-                <circle cx="0" cy="60" r="8" />
-                <circle cx="60" cy="60" r="8" />
-              </g>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#islamicPatternFrame)" />
-        </svg>
+          <!-- Pattern di sekeliling frame -->
+          <svg
+            class="pointer-events-none absolute -inset-[25%] z-0 h-[150%] w-[140%] text-gold"
+            style="
+              opacity: 0.15;
+              -webkit-mask-image: radial-gradient(
+                circle at center,
+                black 45%,
+                transparent 65%
+              );
+              mask-image: radial-gradient(
+                circle at center,
+                black 45%,
+                transparent 65%
+              );
+            "
+            aria-hidden="true"
+          >
+            <defs>
+              <pattern
+                id="islamicPatternFrame"
+                width="60"
+                height="60"
+                patternUnits="userSpaceOnUse"
+              >
+                <g fill="none" stroke="currentColor" stroke-width="1">
+                  <!-- bintang 8 sudut -->
+                  <rect x="14" y="14" width="32" height="32" />
+                  <rect
+                    x="14"
+                    y="14"
+                    width="32"
+                    height="32"
+                    transform="rotate(45 30 30)"
+                  />
+                  <!-- lingkaran penghubung di sudut tile -->
+                  <circle cx="0" cy="0" r="8" />
+                  <circle cx="60" cy="0" r="8" />
+                  <circle cx="0" cy="60" r="8" />
+                  <circle cx="60" cy="60" r="8" />
+                </g>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#islamicPatternFrame)" />
+          </svg>
 
-        <!-- Bingkai + foto (satu SVG) -->
-        <svg
-          viewBox="0 0 1 1"
-          class="absolute inset-0 z-10 h-full w-full overflow-visible drop-shadow-[0_20px_30px_rgba(0,0,0,0.35)]"
-        >
-          <defs>
-            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#fff1b8" />
-              <stop offset="0.3" stop-color="#e8b93c" />
-              <stop offset="0.6" stop-color="#b8861b" />
-              <stop offset="1" stop-color="#f6d56b" />
-            </linearGradient>
-            <linearGradient id="goldLine" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#fff6cf" />
-              <stop offset="1" stop-color="#d9a92f" />
-            </linearGradient>
+          <!-- Bingkai + foto (satu SVG) -->
+          <svg
+            viewBox="0 0 1 1"
+            class="absolute inset-0 z-10 h-full w-full overflow-visible drop-shadow-[0_20px_30px_rgba(0,0,0,0.35)]"
+          >
+            <defs>
+              <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff1b8" />
+                <stop offset="0.3" stop-color="#e8b93c" />
+                <stop offset="0.6" stop-color="#b8861b" />
+                <stop offset="1" stop-color="#f6d56b" />
+              </linearGradient>
+              <linearGradient id="goldLine" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff6cf" />
+                <stop offset="1" stop-color="#d9a92f" />
+              </linearGradient>
 
-            <path
-              id="shape"
-              d="M0.488,0.012
+              <path
+                id="shape"
+                d="M0.488,0.012
      C0.494,0.006 0.506,0.006 0.512,0.012
      C0.54,0.04 0.625,0.15 0.66,0.206 C0.735,0.221 0.779,0.265 0.794,0.34
      C0.85,0.375 0.96,0.46 0.988,0.488
@@ -495,47 +582,51 @@
      C0.006,0.506 0.006,0.494 0.012,0.488
      C0.04,0.46 0.15,0.375 0.206,0.34 C0.221,0.265 0.265,0.221 0.34,0.206
      C0.375,0.15 0.46,0.04 0.488,0.012 Z"
+              />
+
+              <clipPath id="photoClip">
+                <use
+                  href="#shape"
+                  transform="translate(0.04 0.04) scale(0.92)"
+                />
+              </clipPath>
+            </defs>
+
+            <!-- Bingkai emas tebal -->
+            <use href="#shape" fill="url(#gold)" />
+
+            <!-- Garis tipis dalam -->
+            <use
+              href="#shape"
+              transform="translate(0.03 0.03) scale(0.94)"
+              fill="none"
+              stroke="url(#goldLine)"
+              stroke-width="0.004"
             />
 
-            <clipPath id="photoClip">
-              <use href="#shape" transform="translate(0.04 0.04) scale(0.92)" />
-            </clipPath>
-          </defs>
+            <!-- Foto -->
+            <image
+              href="/assets/images/hero.webp"
+              x="0"
+              y="0"
+              width="1"
+              height="1"
+              fetchPriority="high"
+              preserveAspectRatio="xMidYMid slice"
+              clip-path="url(#photoClip)"
+            />
 
-          <!-- Bingkai emas tebal -->
-          <use href="#shape" fill="url(#gold)" />
-
-          <!-- Garis tipis dalam -->
-          <use
-            href="#shape"
-            transform="translate(0.03 0.03) scale(0.94)"
-            fill="none"
-            stroke="url(#goldLine)"
-            stroke-width="0.004"
-          />
-
-          <!-- Foto -->
-          <image
-            href="/assets/images/hero.webp"
-            x="0"
-            y="0"
-            width="1"
-            height="1"
-            fetchPriority="high"
-            preserveAspectRatio="xMidYMid slice"
-            clip-path="url(#photoClip)"
-          />
-
-          <!-- Outline tipis foto biar tepinya tegas -->
-          <use
-            href="#shape"
-            transform="translate(0.04 0.04) scale(0.92)"
-            fill="none"
-            stroke="#8a6410"
-            stroke-opacity="0.5"
-            stroke-width="0.003"
-          />
-        </svg>
+            <!-- Outline tipis foto biar tepinya tegas -->
+            <use
+              href="#shape"
+              transform="translate(0.04 0.04) scale(0.92)"
+              fill="none"
+              stroke="#8a6410"
+              stroke-opacity="0.5"
+              stroke-width="0.003"
+            />
+          </svg>
+        </div>
       </div>
 
       <svg
@@ -614,7 +705,7 @@
 
         <!-- KONTEN SECTION -->
         <div
-          class="relative z-10 mx-auto px-6 sm:px-16 md:px-32 lg:px-16 py-12 xl:px-16 xl:py-24"
+          class="relative z-10 mx-auto px-6 sm:px-16 md:px-32 lg:px-16 py-12 xl:px-16 max-w-[1280px] xl:py-24"
         >
           <div class="flex items-end justify-between gap-6">
             <div class="flex flex-col items-start text-start">
@@ -847,7 +938,7 @@
 
         <!-- KONTEN SECTION -->
         <div
-          class="relative z-10 mx-auto px-6 sm:px-16 md:px-32 lg:px-16 py-12 xl:px-16 xl:py-24"
+          class="relative z-10 mx-auto px-6 sm:px-16 md:px-32 lg:px-16 py-12 xl:px-16 max-w-[1280px] xl:py-24"
         >
           <div class="flex flex-col items-center justify-center text-center">
             <h2
@@ -1070,7 +1161,7 @@
 
         <!-- KONTEN SECTION -->
         <div
-          class="relative z-10 mx-auto px-6 sm:px-16 md:px-32 lg:px-16 py-12 xl:px-16 xl:py-24"
+          class="relative z-10 mx-auto px-6 sm:px-16 md:px-32 lg:px-16 py-12 xl:px-16 max-w-[1280px] xl:py-24"
         >
           <div
             class="flex gap-1 flex-col items-center justify-center text-center"
@@ -1390,7 +1481,7 @@
 
         <!-- KONTEN SECTION -->
         <div
-          class="flex flex-col lg:flex-row items-stretch justify-between gap-6 xl:gap-16 relative z-10 mx-auto px-6 sm:px-16 md:px-32 lg:px-16 py-12 xl:px-16 xl:py-24"
+          class="flex flex-col lg:flex-row items-stretch justify-between gap-6 xl:gap-16 relative z-10 mx-auto px-6 sm:px-16 md:px-32 lg:px-16 py-12 xl:px-16 max-w-[1280px] xl:py-24"
         >
           <!-- kolom kiri -->
           <div
@@ -1465,7 +1556,7 @@
             <!-- SLIDER -->
             <div
               id="track"
-              class="flex lg:w-[600px] snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              class="flex lg:w-[600px] 2xl:w-auto snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             ></div>
 
             <!-- PREV / NEXT -->
@@ -1710,167 +1801,173 @@
       </div>
     </main>
 
-    <footer
-      data-bk-footer
-      class="bg-krem/70 pt-6 xl:pt-12 px-6 sm:px-16 md:px-32 lg:px-16 xl:px-16 flex flex-col"
-    >
+    <footer data-bk-footer class="bg-krem/70">
+      <!-- satu container: lebar maks 1280px dan di tengah -->
       <div
-        class="flex flex-col xl:flex-row items-start pb-6 justify-between border-b border-biru-tua/20"
+        class="mx-auto flex w-full max-w-[1280px] flex-col px-6 pt-6 sm:px-16 md:px-32 lg:px-16 xl:px-16 xl:pt-12"
       >
-        <div class="flex flex-col items-start gap-2">
-          <div class="flex items-center gap-3">
-            <img src="/assets/images/suara-ramadhan.svg" class="w-10" alt="" />
-            <span class="text-biru-tua text-xl font-bold font-heading"
-              >Suara Ramadhan</span
+        <div
+          class="flex flex-col xl:flex-row items-start pb-6 justify-between border-b border-biru-tua/20"
+        >
+          <div class="flex flex-col items-start gap-2">
+            <div class="flex items-center gap-3">
+              <img
+                src="/assets/images/suara-ramadhan.svg"
+                class="w-10"
+                alt=""
+              />
+              <span class="text-biru-tua text-xl font-bold font-heading"
+                >Suara Ramadhan</span
+              >
+            </div>
+            <span class="text-biru-tua/60 text-sm"
+              >Sebulan untuk kembali pelan-pelan pada waktu, <br />
+              Al-Qur'an, dan kebaikan.</span
             >
           </div>
-          <span class="text-biru-tua/60 text-sm"
-            >Sebulan untuk kembali pelan-pelan pada waktu, <br />
-            Al-Qur'an, dan kebaikan.</span
+
+          <div class="flex flex-col gap-2 items-start mt-6">
+            <span class="text-sm text-biru-tua font-medium">Tentang Suara</span>
+            <ul class="flex flex-wrap items-center gap-y-2 gap-x-4 text-sm">
+              <li>
+                <a
+                  target="_blank"
+                  rel="noopener"
+                  aria-disabled="true"
+                  class="text-biru-tua/60 hover:text-biru-tua duration-200"
+                  href="https://www.suara.com/pages/redaksi"
+                  >Redaksi</a
+                >
+              </li>
+              <li>
+                <a
+                  target="_blank"
+                  rel="noopener"
+                  aria-disabled="true"
+                  class="text-biru-tua/60 hover:text-biru-tua duration-200"
+                  href="https://www.suara.com/pages/kontak"
+                  >Kontak</a
+                >
+              </li>
+              <li>
+                <a
+                  target="_blank"
+                  rel="noopener"
+                  aria-disabled="true"
+                  class="text-biru-tua/60 hover:text-biru-tua duration-200"
+                  href="https://www.suara.com/pages/tentangkami"
+                  >Tentang Kami</a
+                >
+              </li>
+              <li>
+                <a
+                  target="_blank"
+                  rel="noopener"
+                  aria-disabled="true"
+                  class="text-biru-tua/60 hover:text-biru-tua duration-200"
+                  href="https://www.suara.com/pages/karir"
+                  >Karir</a
+                >
+              </li>
+              <li>
+                <a
+                  target="_blank"
+                  rel="noopener"
+                  aria-disabled="true"
+                  class="text-biru-tua/60 hover:text-biru-tua duration-200"
+                  href="https://www.suara.com/pages/pedomanmediasiber"
+                  >Pedoman Media Siber</a
+                >
+              </li>
+              <li>
+                <a
+                  target="_blank"
+                  rel="noopener"
+                  aria-disabled="true"
+                  class="text-biru-tua/60 hover:text-biru-tua duration-200"
+                  href="https://www.suara.com/pages/kebijakanprivasi"
+                  >Kebijakan Privasi</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 justify-between py-6">
+          <div class="flex flex-col gap-2 items-start">
+            <span class="text-sm font-medium text-biru-tua">Ikuti kami</span>
+            <ul class="flex items-center gap-2">
+              <li>
+                <a
+                  target="_blank"
+                  rel="noopener"
+                  aria-disabled="true"
+                  href="https://www.instagram.com/suaradotcom"
+                  class="flex items-center gap-3 rounded-full bg-biru-tua hover:bg-gold duration-200 text-sm h-9 w-9 justify-center"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-instagram text-krem"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  target="_blank"
+                  rel="noopener"
+                  aria-disabled="true"
+                  href="https://x.com/suaradotcom"
+                  class="flex items-center gap-3 rounded-full bg-biru-tua hover:bg-gold duration-200 text-sm h-9 w-9 justify-center"
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-twitter-x text-krem"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  target="_blank"
+                  rel="noopener"
+                  aria-disabled="true"
+                  href="https://www.tiktok.com/@suaradotcom"
+                  class="flex items-center gap-3 rounded-full bg-biru-tua hover:bg-gold duration-200 text-sm h-9 w-9 justify-center"
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-tiktok text-krem"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"
+                    />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <span class="text-sm text-biru-tua/60 text-right"
+            >© 2026 suara.com - All Rights Reserved.</span
           >
         </div>
-
-        <div class="flex flex-col gap-2 items-start mt-6">
-          <span class="text-sm text-biru-tua font-medium">Tentang Suara</span>
-          <ul class="flex flex-wrap items-center gap-y-2 gap-x-4 text-sm">
-            <li>
-              <a
-                target="_blank"
-                rel="noopener"
-                aria-disabled="true"
-                class="text-biru-tua/60 hover:text-biru-tua duration-200"
-                href="https://www.suara.com/pages/redaksi"
-                >Redaksi</a
-              >
-            </li>
-            <li>
-              <a
-                target="_blank"
-                rel="noopener"
-                aria-disabled="true"
-                class="text-biru-tua/60 hover:text-biru-tua duration-200"
-                href="https://www.suara.com/pages/kontak"
-                >Kontak</a
-              >
-            </li>
-            <li>
-              <a
-                target="_blank"
-                rel="noopener"
-                aria-disabled="true"
-                class="text-biru-tua/60 hover:text-biru-tua duration-200"
-                href="https://www.suara.com/pages/tentangkami"
-                >Tentang Kami</a
-              >
-            </li>
-            <li>
-              <a
-                target="_blank"
-                rel="noopener"
-                aria-disabled="true"
-                class="text-biru-tua/60 hover:text-biru-tua duration-200"
-                href="https://www.suara.com/pages/karir"
-                >Karir</a
-              >
-            </li>
-            <li>
-              <a
-                target="_blank"
-                rel="noopener"
-                aria-disabled="true"
-                class="text-biru-tua/60 hover:text-biru-tua duration-200"
-                href="https://www.suara.com/pages/pedomanmediasiber"
-                >Pedoman Media Siber</a
-              >
-            </li>
-            <li>
-              <a
-                target="_blank"
-                rel="noopener"
-                aria-disabled="true"
-                class="text-biru-tua/60 hover:text-biru-tua duration-200"
-                href="https://www.suara.com/pages/kebijakanprivasi"
-                >Kebijakan Privasi</a
-              >
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-3 justify-between py-6">
-        <div class="flex flex-col gap-2 items-start">
-          <span class="text-sm font-medium text-biru-tua">Ikuti kami</span>
-          <ul class="flex items-center gap-2">
-            <li>
-              <a
-                target="_blank"
-                rel="noopener"
-                aria-disabled="true"
-                href="https://www.instagram.com/suaradotcom"
-                class="flex items-center gap-3 rounded-full bg-biru-tua hover:bg-gold duration-200 text-sm h-9 w-9 justify-center"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  fill="currentColor"
-                  class="bi bi-instagram text-krem"
-                  viewBox="0 0 16 16"
-                >
-                  <path
-                    d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"
-                  />
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a
-                target="_blank"
-                rel="noopener"
-                aria-disabled="true"
-                href="https://x.com/suaradotcom"
-                class="flex items-center gap-3 rounded-full bg-biru-tua hover:bg-gold duration-200 text-sm h-9 w-9 justify-center"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  fill="currentColor"
-                  class="bi bi-twitter-x text-krem"
-                  viewBox="0 0 16 16"
-                >
-                  <path
-                    d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"
-                  />
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a
-                target="_blank"
-                rel="noopener"
-                aria-disabled="true"
-                href="https://www.tiktok.com/@suaradotcom"
-                class="flex items-center gap-3 rounded-full bg-biru-tua hover:bg-gold duration-200 text-sm h-9 w-9 justify-center"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  fill="currentColor"
-                  class="bi bi-tiktok text-krem"
-                  viewBox="0 0 16 16"
-                >
-                  <path
-                    d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"
-                  />
-                </svg>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <span class="text-sm text-biru-tua/60 text-right"
-          >© 2026 suara.com - All Rights Reserved.</span
-        >
       </div>
     </footer>
     <script type="module" src="/js/floating-berbuka.js"></script>

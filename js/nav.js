@@ -45,6 +45,7 @@ function applyScrolled(on) {
   navInner.classList.toggle("max-w-full", !on);
   navInner.classList.toggle("md:px-6", on);
   navInner.classList.toggle("md:px-12", !on);
+  // navInner.classList.toggle("max-w-[1280px]", !on);
 
   // warna teks di luar menu (logo, hamburger)
   navInner.classList.toggle("text-biru-tua", on);
