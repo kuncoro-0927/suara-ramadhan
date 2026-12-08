@@ -33,7 +33,6 @@ const btnNext = document.getElementById("btn-next");
 
 const btnPrevMobile = document.getElementById("btn-prevMobile");
 const btnNextMobile = document.getElementById("btn-nextMobile");
-const counter = document.getElementById("counter");
 let current = "takis";
 
 const tpl = document.getElementById("reminderCardTpl");
@@ -66,16 +65,13 @@ function renderTabs() {
 
 function updateNav() {
   const max = track.scrollWidth - track.clientWidth;
-  btnPrev.disabled = track.scrollLeft <= 4;
-  btnNext.disabled = track.scrollLeft >= max - 4;
+  const atStart = track.scrollLeft <= 4;
+  const atEnd = track.scrollLeft >= max - 4;
 
-  btnPrevMobile.disabled = track.scrollLeft <= 4;
-  btnNextMobile.disabled = track.scrollLeft >= max - 4;
-
-  const total = contents[current].length;
-  const step = (track.children[0]?.offsetWidth || 288) + 20;
-  const idx = Math.min(total, Math.round(track.scrollLeft / step) + 1);
-  counter.textContent = `${idx} / ${total}`;
+  btnPrev.disabled = atStart;
+  btnNext.disabled = atEnd;
+  btnPrevMobile.disabled = atStart;
+  btnNextMobile.disabled = atEnd;
 }
 
 const step = () => (track.children[0]?.offsetWidth || 288) + 20;

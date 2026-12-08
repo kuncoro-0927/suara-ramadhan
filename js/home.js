@@ -4,6 +4,7 @@ import {
   getSavedLocation,
   onLocationChange,
   // detectLocation,
+  DEFAULT_LOC,
 } from "./location.js";
 
 let timer;
