@@ -490,10 +490,10 @@
         </div>
 
         <div
-          class="relative mx-auto min-h-screen w-full max-w-[1280px] px-6 py-20 sm:px-16 md:px-32 lg:px-16 xl:px-16"
+          class="relative mx-auto min-h-screen   flex flex-col justify-center items-start w-full max-w-[1280px] px-6 py-20 sm:px-16 md:px-32 lg:px-16 xl:px-16"
         >
           <!-- Teks (mandiri) -->
-          <div class="relative z-35 flex flex-col gap-2 mt-12 xl:mt-14">
+          <div class="relative z-35 flex  flex-col gap-2">
             <h1
               class="font-medium font-heading text-krem text-4xl lg:text-5xl xl:text-6xl leading-tight [text-shadow:0_4px_12px_rgba(0,0,0,0.35)]"
             >
@@ -678,13 +678,23 @@
 
             <!-- Foto: <img> biasa, dipotong dengan bentuk bingkai -->
             <img
+              src="/assets/images/hero-mobile.webp"
+              alt=""
+              width="500"
+              height="500"
+              fetchpriority="high"
+              decoding="async"
+              class="absolute block lg:hidden inset-0 z-20 h-full w-full object-cover [clip-path:url(#photoClipHtml)]"
+            />
+
+               <img
               src="/assets/images/hero.webp"
               alt=""
               width="500"
               height="500"
               fetchpriority="high"
               decoding="async"
-              class="absolute inset-0 z-20 h-full w-full object-cover [clip-path:url(#photoClipHtml)]"
+              class="absolute hidden lg:block inset-0 z-20 h-full w-full object-cover [clip-path:url(#photoClipHtml)]"
             />
 
             <!-- Outline tipis di tepi foto (di atas foto) -->
