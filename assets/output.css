@@ -1791,6 +1791,12 @@
     .sm\:mx-0 {
       margin-inline: 0px;
     }
+    .sm\:flex {
+      display: flex;
+    }
+    .sm\:hidden {
+      display: none;
+    }
     .sm\:h-\[350px\] {
       height: 350px;
     }
