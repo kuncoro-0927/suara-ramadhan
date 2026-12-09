@@ -1788,6 +1788,9 @@
     }
   }
   @media (width >= 40rem) {
+    .sm\:mx-0 {
+      margin-inline: 0px;
+    }
     .sm\:h-\[350px\] {
       height: 350px;
     }
@@ -1803,8 +1806,20 @@
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .sm\:flex-row {
+      flex-direction: row;
+    }
+    .sm\:items-center {
+      align-items: center;
+    }
+    .sm\:gap-3 {
+      gap: calc(var(--spacing) * 3);
+    }
     .sm\:px-16 {
       padding-inline: calc(var(--spacing) * 16);
+    }
+    .sm\:text-right {
+      text-align: right;
     }
   }
   @media (width >= 48rem) {
